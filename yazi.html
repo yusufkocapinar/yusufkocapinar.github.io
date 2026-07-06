@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yazı Yükleniyor... | Yusuf Kocapınar</title>
+    <style>
+        :root {
+            --bg-color: #fafafa;
+            --text-main: #1a1a1a;
+            --text-muted: #666666;
+            --border-color: #eaeaea;
+            --font-ui: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            --font-body: Georgia, "Times New Roman", serif;
+            --content-width: 680px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: var(--font-body);
+            line-height: 1.8;
+            font-size: 19px; /* Okuma kolaylığı için bir tık daha büyük */
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        .container {
+            max-width: var(--content-width);
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        /* Üst Menü Dönüş Butonu */
+        .top-nav {
+            margin-bottom: 4rem;
+            font-family: var(--font-ui);
+        }
+
+        .top-nav a {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .top-nav a:hover { color: var(--text-main); }
+
+        /* Yazı Başlığı ve Meta Veriler */
+        header { margin-bottom: 3rem; }
+
+        h1 {
+            font-family: var(--font-ui);
+            font-size: 2.2rem;
+            font-weight: 600;
+            letter-spacing: -0.03em;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+        }
+
+        .meta-data {
+            font-family: var(--font-ui);
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 2rem;
+            display: block;
+        }
+
+        /* İçerik Gövdesi ve Otomatik Markdown Stilleri */
+        #article-content {
+            color: #222;
+        }
+
+        #article-content p { margin-bottom: 1.8rem; }
+        
+        #article-content h2, #article-content h3 {
+            font-family: var(--font-ui);
+            margin-top: 3rem;
+            margin-bottom: 1rem;
+            line-height: 1.3;
+        }
+
+        #article-content h2 { font-size: 1.5rem; }
+        #article-content h3 { font-size: 1.2rem; }
+
+        #article-content a {
+            color: var(--text-main);
+            text-decoration: underline;
+            text-underline-offset: 4px;
+        }
+
+        #article-content strong { font-weight: 600; }
+        #article-content em { font-style: italic; }
+
+        #article-content img {
+            width: 100%;
+            height: auto;
+            display: block;
+            margin: 2.5rem 0;
+            border-radius: 2px;
+        }
+
+        /* Alt Bilgi */
+        footer {
+            margin-top: 6rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border-color);
+            font-family: var(--font-ui);
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <nav class="top-nav">
+            <a href="index.html">← Ana Akışa Dön</a>
+        </nav>
+
+        <main id="read-area">
+            <p style="font-family: var(--font-ui); color: var(--text-muted);">Yazı yükleniyor...</p>
+        </main>
+
+        <footer>
+            <p>&copy; 2026 Yusuf Kocapınar.</p>
+        </footer>
+    </div>
+
+    <script>
+        // Basit ve Saf Markdown Çevirici
+        function parseMarkdown(text) {
+            let html = text;
+            
+            // 1. Görseller: ![Alt Metin](URL)
+            html = html.replace(/!\[([^\]]*)\]\(([^)]+)\)/g, '<img src="$2" alt="$1">');
+            
+            // 2. Linkler: [Metin](URL)
+            html = html.replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
+            
+            // 3. Kalın (Bold): **metin**
+            html = html.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+            
+            // 4. İtalik: *metin*
+            html = html.replace(/\*([^*]+)\*/g, '<em>$1</em>');
+            
+            // 5. Başlıklar: ## Başlık
+            html = html.replace(/^### (.*$)/gim, '<h3>$1</h3>');
+            html = html.replace(/^## (.*$)/gim, '<h2>$1</h2>');
+
+            // 6. Paragraflar (Satır boşluklarına göre ayırma)
+            html = html.split(/\n\n+/).map(paragraph => {
+                if(paragraph.trim().startsWith('<h') || paragraph.trim().startsWith('<img')) {
+                    return paragraph; // Başlık veya görselse p etiketine alma
+                }
+                return `<p>${paragraph.replace(/\n/g, '<br>')}</p>`;
+            }).join('');
+
+            return html;
+        }
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            const readArea = document.getElementById('read-area');
+            const urlParams = new URLSearchParams(window.location.search);
+            const postId = urlParams.get('id');
+
+            if (!postId) {
+                readArea.innerHTML = '<p>Kayıt bulunamadı. Eksik veya hatalı bağlantı.</p>';
+                return;
+            }
+
+            try {
+                const response = await fetch(`data.json?t=${new Date().getTime()}`);
+                if (!response.ok) throw new Error('Veri dosyasına ulaşılamadı.');
+                
+                const data = await response.json();
+                const post = data.find(item => item.id === postId);
+
+                if (!post || post.type !== 'article') {
+                    readArea.innerHTML = '<p>Bu makale arşivi terk etmiş veya taşınmış olabilir.</p>';
+                    return;
+                }
+
+                // Sayfa sekmesi başlığını güncelle
+                document.title = `${post.title} | Yusuf Kocapınar`;
+
+                // İçeriği ekrana bas
+                readArea.innerHTML = `
+                    <header>
+                        <h1>${post.title}</h1>
+                        <span class="meta-data">Yayın: ${post.date} &nbsp; | &nbsp; Okuma Süresi: ${post.readingTime || '2 dk'}</span>
+                    </header>
+                    <div id="article-content">
+                        ${parseMarkdown(post.content)}
+                    </div>
+                `;
+
+            } catch (error) {
+                readArea.innerHTML = `<p style="color: #d32f2f;">İçerik yüklenirken hata oluştu: ${error.message}</p>`;
+            }
+        });
+    </script>
+</body>
+</html>
