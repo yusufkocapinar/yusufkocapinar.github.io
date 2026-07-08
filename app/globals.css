@@ -11,8 +11,8 @@
 
   /* Typography */
 
-  --font-sans: var(--font-sans);
-  --font-serif: var(--font-serif);
+--font-sans: var(--font-inter);
+--font-serif: var(--font-newsreader);
 
   /* Motion */
 

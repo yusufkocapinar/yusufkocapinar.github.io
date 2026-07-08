@@ -4,11 +4,10 @@ export default function HeroBackground() {
   return (
     <div className="absolute inset-0">
       <Image
-        src="/images/hero.jpg"
-        alt=""
+        src="/images/hero/hero.webp"
+        alt="Yusuf Kocapınar"
         fill
         priority
-        quality={75}
         sizes="100vw"
         className="
           object-cover
@@ -16,6 +15,8 @@ export default function HeroBackground() {
           lg:object-[76%_center]
           xl:object-[74%_center]
           2xl:object-[72%_center]
+          select-none
+          pointer-events-none
         "
       />
     </div>

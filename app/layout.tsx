@@ -16,7 +16,10 @@ const instrumentSerif = Instrument_Serif({
 });
 
 export const metadata: Metadata = {
-  title: "YK",
+  title: {
+    default: "YK",
+    template: "%s | YK",
+  },
   description: "Digital Archive",
 };
 
@@ -31,8 +34,9 @@ export default function RootLayout({
         className={`
           ${geist.variable}
           ${instrumentSerif.variable}
+          min-h-dvh
           bg-background
-          text-foreground
+          text-primary
           antialiased
         `}
       >

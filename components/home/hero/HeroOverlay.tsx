@@ -7,11 +7,11 @@ export default function HeroOverlay() {
         background: `
           linear-gradient(
             90deg,
-            rgba(8,8,8,.72) 0%,
-            rgba(8,8,8,.52) 22%,
-            rgba(8,8,8,.18) 46%,
-            rgba(8,8,8,.04) 68%,
-            rgba(8,8,8,0) 100%
+            rgba(6,6,6,.78) 0%,
+            rgba(6,6,6,.56) 24%,
+            rgba(6,6,6,.28) 48%,
+            rgba(6,6,6,.08) 70%,
+            rgba(6,6,6,0) 100%
           )
         `,
       }}
