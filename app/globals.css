@@ -39,3 +39,16 @@ body {
 a {
   text-decoration: none;
 }
+
+:root {
+  --background: #ffffff;
+  --foreground: #111111;
+
+  --hero-text: #ffffff;
+  --hero-text-muted: rgba(255, 255, 255, 0.78);
+
+  --hero-button-bg: #ffffff;
+  --hero-button-text: #111111;
+
+  --hero-overlay: rgba(8, 8, 8, 0.72);
+}
