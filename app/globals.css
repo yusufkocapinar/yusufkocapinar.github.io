@@ -1,22 +1,35 @@
 @import "tailwindcss";
 
 @theme {
-  /* Renk Paleti */
+  /* Colors */
 
-  --color-background: #F8F5F0;
-  --color-surface: #F2EDE5;
-  --color-primary: #2E2A27;
-  --color-secondary: #6B6259;
-  --color-border: #DDD4C7;
+  --color-background: #f8f5f0;
+  --color-surface: #f2ede5;
+  --color-primary: #2e2a27;
+  --color-secondary: #6b6259;
+  --color-border: #ddd4c7;
 
   /* Typography */
 
-  --font-sans: var(--font-inter);
-  --font-serif: var(--font-newsreader);
+  --font-sans: var(--font-sans);
+  --font-serif: var(--font-serif);
 
-  /* Animation */
+  /* Motion */
 
-  --ease-premium: cubic-bezier(0.25, 0.1, 0.25, 1);
+  --ease-premium: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:root {
+  --background: #ffffff;
+  --foreground: #111111;
+
+  --hero-text: #ffffff;
+  --hero-text-muted: rgba(255, 255, 255, 0.78);
+
+  --hero-button-bg: #ffffff;
+  --hero-button-text: #111111;
+
+  --hero-overlay: rgba(8, 8, 8, 0.72);
 }
 
 html {
@@ -31,6 +44,10 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+.font-serif {
+  font-family: var(--font-serif);
+}
+
 ::selection {
   background: var(--color-border);
   color: var(--color-primary);
@@ -38,17 +55,5 @@ body {
 
 a {
   text-decoration: none;
-}
-
-:root {
-  --background: #ffffff;
-  --foreground: #111111;
-
-  --hero-text: #ffffff;
-  --hero-text-muted: rgba(255, 255, 255, 0.78);
-
-  --hero-button-bg: #ffffff;
-  --hero-button-text: #111111;
-
-  --hero-overlay: rgba(8, 8, 8, 0.72);
+  color: inherit;
 }
