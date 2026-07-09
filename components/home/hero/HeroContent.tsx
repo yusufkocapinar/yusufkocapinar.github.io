@@ -1,128 +1,67 @@
 "use client";
 
-import { motion } from "framer-motion";
-
-const fadeUp = {
-  hidden: {
-    opacity: 0,
-    y: 24,
-  },
-  visible: (delay = 0) => ({
-    opacity: 1,
-    y: 0,
-    transition: {
-      duration: 0.8,
-      delay,
-      ease: [0.22, 1, 0.36, 1] as const,
-    },
-  }),
-};
+import FadeIn from "@/components/animations/FadeIn";
+import Button from "@/components/ui/Button";
 
 export default function HeroContent() {
   return (
-    <motion.div
-      className="flex h-full w-full items-center"
-      initial="hidden"
-      animate="visible"
-    >
-      <div className="max-w-[720px] pt-20 md:pt-24 lg:pt-28">
-        {/* Eyebrow */}
-
-        <motion.span
-          variants={fadeUp}
-          custom={0}
-          className="block text-[12px] font-medium uppercase tracking-[0.32em] text-white/65"
-        >
-          Bioengineer · Builder · Researcher
-        </motion.span>
-
-        {/* Heading */}
-
-        <motion.h1
-          variants={fadeUp}
-          custom={0.15}
-          className="
-            mt-7
-            max-w-[8ch]
-            font-serif
-            text-[4rem]
-            leading-[0.88]
-            tracking-[-0.06em]
-            text-white
-            sm:text-[5rem]
-            md:text-[6.25rem]
-            lg:text-[7.25rem]
-            xl:text-[8.25rem]
-          "
-        >
-          Placeholder
-        </motion.h1>
-
-        {/* Description */}
-
-        <motion.p
-          variants={fadeUp}
-          custom={0.3}
-          className="
-            mt-9
-            max-w-[34rem]
-            text-[17px]
-            leading-[1.9]
-            text-white/72
-          "
-        >
-          Placeholder
-        </motion.p>
-
-        {/* Actions */}
-
-        <motion.div
-          variants={fadeUp}
-          custom={0.45}
-          className="mt-14 flex flex-wrap gap-4"
-        >
-          <button
-            className="
-              rounded-full
-              bg-white
-              px-8
-              py-4
-              text-sm
-              font-medium
-              tracking-[0.08em]
-              text-neutral-900
-              transition-all
-              duration-300
-              hover:-translate-y-1
-              hover:shadow-2xl
-            "
-          >
+    <div className="flex h-full w-full items-center">
+      <div className="max-w-[650px] pt-24 md:pt-32 lg:pt-40">
+        <FadeIn delay={0}>
+          <span className="block text-sm font-medium uppercase tracking-[0.28em] text-white/70">
             Placeholder
-          </button>
+          </span>
+        </FadeIn>
 
-          <button
+        <FadeIn delay={0.15}>
+          <h1
             className="
-              rounded-full
-              border
-              border-white/20
-              bg-white/5
-              px-8
-              py-4
-              text-sm
-              font-medium
-              tracking-[0.08em]
+              mt-6
+              max-w-[8ch]
+              font-serif
+              text-6xl
+              font-light
+              leading-[0.88]
+              tracking-[-0.06em]
               text-white
-              backdrop-blur-xl
-              transition-all
-              duration-300
-              hover:-translate-y-1
-              hover:bg-white/10
+              sm:text-7xl
+              md:text-8xl
+              lg:text-[7rem]
+              xl:text-[8rem]
             "
           >
             Placeholder
-          </button>
-        </motion.div>
+          </h1>
+        </FadeIn>
+
+        <FadeIn delay={0.3}>
+          <p
+            className="
+              mt-10
+              max-w-[34rem]
+              text-base
+              leading-9
+              text-white/80
+              lg:text-lg
+            "
+          >
+            Placeholder
+          </p>
+        </FadeIn>
+
+        <FadeIn
+          delay={0.45}
+          className="mt-14 flex flex-wrap gap-5"
+        >
+          <Button>
+            Placeholder
+          </Button>
+
+          <Button variant="secondary">
+            Placeholder
+          </Button>
+        </FadeIn>
       </div>
-    </motion.div>
+    </div>
   );
 }
