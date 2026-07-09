@@ -14,12 +14,11 @@ export default function Container({
       className={`
         mx-auto
         w-full
-        max-w-screen-2xl
-        px-8
-        md:px-16
-        lg:px-24
-        xl:px-32
-        2xl:px-40
+        max-w-[1320px]
+        px-6
+        sm:px-8
+        lg:px-10
+        xl:px-12
         ${className}
       `}
     >

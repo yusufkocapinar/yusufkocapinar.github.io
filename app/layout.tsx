@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import { Geist, Instrument_Serif } from "next/font/google";
+
 import "./globals.css";
+
+import Header from "@/components/layout/Header";
 
 const geist = Geist({
   subsets: ["latin"],
@@ -18,7 +21,7 @@ const instrumentSerif = Instrument_Serif({
 export const metadata: Metadata = {
   title: {
     default: "YK",
-    template: "%s | YK",
+    template: "%s · YK",
   },
   description: "Digital Archive",
 };
@@ -34,12 +37,13 @@ export default function RootLayout({
         className={`
           ${geist.variable}
           ${instrumentSerif.variable}
-          min-h-dvh
           bg-background
           text-primary
           antialiased
         `}
       >
+        <Header />
+
         {children}
       </body>
     </html>

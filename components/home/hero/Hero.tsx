@@ -1,5 +1,4 @@
 import Container from "@/components/ui/Container";
-import Navbar from "@/components/home/hero/Navbar";
 
 import HeroBackground from "./HeroBackground";
 import HeroOverlay from "./HeroOverlay";
@@ -16,9 +15,7 @@ export default function Hero() {
 
       <HeroOverlay />
 
-      <Navbar />
-
-      <Container className="relative z-20 flex h-full items-center">
+      <Container className="relative z-20 flex h-full items-center pt-20">
         <HeroContent />
       </Container>
 
