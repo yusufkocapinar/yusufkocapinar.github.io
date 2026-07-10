@@ -110,3 +110,59 @@ p {
     transform,
     box-shadow;
 }
+.section-padding {
+  padding-block: clamp(7rem, 12vw, 11rem);
+}
+
+.content-width {
+  max-width: 56rem;
+}
+
+.content-narrow {
+  max-width: 42rem;
+}
+
+.glass {
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+.premium-shadow {
+  box-shadow:
+    0 20px 60px rgba(0, 0, 0, 0.05),
+    0 8px 20px rgba(0, 0, 0, 0.04);
+}
+html {
+  scroll-padding-top: 6rem;
+}
+
+body {
+  overflow-x: hidden;
+}
+
+img {
+  user-select: none;
+  -webkit-user-drag: none;
+}
+.section-padding:first-of-type {
+  padding-top: clamp(8rem, 14vw, 12rem);
+}
+
+section {
+  position: relative;
+}
+@keyframes float {
+
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.float {
+  animation: float 8s ease-in-out infinite;
+}

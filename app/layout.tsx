@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Inter, Newsreader } from "next/font/google";
-
+import ScrollProgress from "@/components/layout/ScrollProgress";
 import "./globals.css";
 
 import Header from "@/components/layout/Header";
@@ -35,6 +35,11 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={`${inter.variable} ${newsreader.variable}`}>
+        <ScrollProgress />
+
+<Header />
+
+{children}
         <Header />
         {children}
       </body>

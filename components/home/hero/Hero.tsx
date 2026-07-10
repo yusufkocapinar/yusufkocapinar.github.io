@@ -1,25 +1,20 @@
 import Container from "@/components/ui/Container";
 
 import HeroBackground from "./HeroBackground";
-import HeroOverlay from "./HeroOverlay";
 import HeroContent from "./HeroContent";
-import ScrollIndicator from "./ScrollIndicator";
 
 export default function Hero() {
   return (
-    <section
-      id="hero"
-      className="relative isolate h-dvh overflow-hidden"
-    >
+    <section className="relative flex min-h-screen items-center overflow-hidden">
       <HeroBackground />
 
-      <HeroOverlay />
+      <div className="relative z-10 w-full">
+        <Container>
+          <HeroContent />
+        </Container>
+      </div>
 
-      <Container className="relative z-20 flex h-full items-center pt-20">
-        <HeroContent />
-      </Container>
-
-      <ScrollIndicator />
+      <div className="absolute bottom-0 left-0 right-0 h-40 bg-gradient-to-t from-background to-transparent" />
     </section>
   );
 }

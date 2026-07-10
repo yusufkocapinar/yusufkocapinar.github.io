@@ -37,10 +37,14 @@ export default function HeroContent() {
         software and timeless digital experiences.
       </p>
 
-      <div className="mt-12">
+      <div className="mt-14 flex flex-wrap items-center gap-6">
         <Button href="/hakkimda">
           Discover My Work
         </Button>
+
+        <p className="text-xs uppercase tracking-[0.24em] text-white/55">
+          Marmara University · Bioengineering
+        </p>
       </div>
     </div>
   );

@@ -67,11 +67,12 @@ export default function Projects() {
                   rounded-[36px]
                   border
                   border-border
-                  bg-surface
+                  bg-white
                   transition-all
                   duration-500
                   hover:-translate-y-2
-                  hover:shadow-xl
+                  premium-shadow
+                  hover:-translate-y-3
                 "
               >
                 <div className="aspect-[16/10] bg-neutral-200" />

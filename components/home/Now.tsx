@@ -20,7 +20,8 @@ export default function Now() {
               transition-all
               duration-500
               hover:-translate-y-2
-              hover:shadow-2xl
+              premium-shadow
+              hover:-translate-y-3
             "
           >
             <span className="text-xs uppercase tracking-[0.35em] text-white/60">

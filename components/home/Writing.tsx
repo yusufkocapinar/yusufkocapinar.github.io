@@ -71,7 +71,8 @@ export default function Writing() {
                   transition-all
                   duration-500
                   hover:-translate-y-2
-                  hover:shadow-xl
+                  premium-shadow
+                  hover:-translate-y-3
                 "
               >
                 <span className="text-xs uppercase tracking-[0.28em] text-secondary">

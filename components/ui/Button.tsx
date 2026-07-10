@@ -29,8 +29,25 @@ export default function Button({
         duration-500
         ${
           variant === "primary"
-            ? "bg-primary text-white hover:-translate-y-1 hover:shadow-2xl"
-            : "border border-border bg-transparent hover:bg-surface hover:-translate-y-1"
+            ? `
+              bg-primary
+              text-white
+              hover:-translate-y-1
+              hover:scale-[1.02]
+              hover:shadow-2xl
+              active:scale-[0.98]
+            `
+            : `
+              border
+              border-border
+              bg-white
+              text-primary
+              hover:bg-surface
+              hover:-translate-y-1
+              hover:scale-[1.02]
+              hover:shadow-xl
+              active:scale-[0.98]
+            `
         }
       `}
     >
