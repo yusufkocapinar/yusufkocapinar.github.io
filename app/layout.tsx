@@ -1,21 +1,18 @@
 import type { Metadata } from "next";
-import { Geist, Instrument_Serif } from "next/font/google";
+import { Inter, Newsreader } from "next/font/google";
 
 import "./globals.css";
 
 import Header from "@/components/layout/Header";
 
-const geist = Geist({
+const inter = Inter({
   subsets: ["latin"],
-  variable: "--font-sans",
-  display: "swap",
+  variable: "--font-inter",
 });
 
-const instrumentSerif = Instrument_Serif({
+const newsreader = Newsreader({
   subsets: ["latin"],
-  weight: "400",
-  variable: "--font-serif",
-  display: "swap",
+  variable: "--font-newsreader",
 });
 
 export const metadata: Metadata = {
@@ -23,7 +20,11 @@ export const metadata: Metadata = {
     default: "YK",
     template: "%s · YK",
   },
-  description: "Digital Archive",
+  description:
+    "Personal website, archive and digital home of Yusuf Kocapınar.",
+  icons: {
+    icon: "/favicon.ico",
+  },
 };
 
 export default function RootLayout({
@@ -32,18 +33,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="tr" suppressHydrationWarning>
-      <body
-        className={`
-          ${geist.variable}
-          ${instrumentSerif.variable}
-          bg-background
-          text-primary
-          antialiased
-        `}
-      >
+    <html lang="en">
+      <body className={`${inter.variable} ${newsreader.variable}`}>
         <Header />
-
         {children}
       </body>
     </html>

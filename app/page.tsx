@@ -3,11 +3,12 @@ import About from "@/components/home/About";
 import Writing from "@/components/home/Writing";
 import Projects from "@/components/home/Projects";
 import Now from "@/components/home/Now";
+
 import Footer from "@/components/layout/Footer";
 
-export default function Home() {
+export default function HomePage() {
   return (
-    <main className="min-h-dvh">
+    <main>
       <Hero />
 
       <About />

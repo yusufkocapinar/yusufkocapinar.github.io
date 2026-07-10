@@ -3,70 +3,45 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 
-const navigation = [
-  {
-    label: "About",
-    href: "/hakkimda",
-  },
-  {
-    label: "Writing",
-    href: "/yazilar",
-  },
-  {
-    label: "Projects",
-    href: "/projeler",
-  },
-  {
-    label: "Now",
-    href: "/now",
-  },
-];
+import site from "@/data/site";
 
 export default function Header() {
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 30);
+    const onScroll = () => {
+      setScrolled(window.scrollY > 24);
     };
 
-    handleScroll();
+    onScroll();
 
-    window.addEventListener("scroll", handleScroll);
+    window.addEventListener("scroll", onScroll);
 
-    return () => window.removeEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   return (
     <header
-      className={`
-        fixed
-        inset-x-0
-        top-0
-        z-50
-        transition-all
-        duration-500
-        ${
-          scrolled
-            ? "backdrop-blur-xl bg-background/80 border-b border-border"
-            : "bg-transparent"
-        }
-      `}
+      className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${
+        scrolled
+          ? "border-b border-border bg-background/80 backdrop-blur-xl"
+          : "bg-transparent"
+      }`}
     >
-      <div className="mx-auto flex h-20 max-w-[1440px] items-center justify-between px-6 lg:px-12 xl:px-16">
+      <div className="mx-auto flex h-20 max-w-[1320px] items-center justify-between px-6 sm:px-8 lg:px-10 xl:px-12">
         <Link
           href="/"
-          className="font-serif text-[34px] tracking-[-0.06em]"
+          className="font-serif text-[40px] leading-none tracking-[-0.08em]"
         >
-          YK
+          {site.initials}
         </Link>
 
         <nav className="hidden items-center gap-10 md:flex">
-          {navigation.map((item) => (
+          {site.navigation.map((item) => (
             <Link
               key={item.label}
               href={item.href}
-              className="text-sm text-secondary transition-all duration-300 hover:text-primary"
+              className="text-[15px] tracking-[0.04em] text-secondary transition-colors duration-300 hover:text-primary"
             >
               {item.label}
             </Link>

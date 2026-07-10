@@ -20,16 +20,17 @@ export default function Button({
         items-center
         justify-center
         rounded-full
-        px-7
-        py-3.5
+        px-8
+        py-4
         text-sm
+        font-medium
         tracking-[0.08em]
         transition-all
         duration-500
         ${
           variant === "primary"
-            ? "bg-primary text-white hover:-translate-y-0.5 hover:shadow-xl"
-            : "border border-border bg-transparent hover:bg-surface"
+            ? "bg-primary text-white hover:-translate-y-1 hover:shadow-2xl"
+            : "border border-border bg-transparent hover:bg-surface hover:-translate-y-1"
         }
       `}
     >

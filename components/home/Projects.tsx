@@ -1,25 +1,46 @@
-import Container from "@/components/ui/Container";
-import Button from "@/components/ui/Button";
-import Reveal from "@/components/ui/Reveal";
 import Link from "next/link";
+
+import Button from "@/components/ui/Button";
+import Container from "@/components/ui/Container";
+import Reveal from "@/components/ui/Reveal";
+
+import { featuredProjects } from "@/data/projects";
 
 export default function Projects() {
   return (
-    <section className="py-32 md:py-40">
+    <section className="section-padding">
       <Container>
         <Reveal>
-          <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
-            <div>
-              <span className="text-xs uppercase tracking-[0.3em] text-secondary">
-                Projects
+          <div className="flex flex-col gap-10 lg:flex-row lg:items-end lg:justify-between">
+            <div className="max-w-3xl">
+              <span className="text-xs uppercase tracking-[0.35em] text-secondary">
+                PROJECTS
               </span>
 
-              <h2 className="mt-5 font-serif text-5xl tracking-[-0.05em] md:text-6xl">
-                Placeholder
+              <h2
+                className="
+                  mt-6
+                  font-serif
+                  text-5xl
+                  leading-[0.92]
+                  tracking-[-0.08em]
+                  md:text-7xl
+                "
+              >
+                Selected work.
               </h2>
 
-              <p className="mt-6 max-w-2xl leading-8 text-secondary">
-                Placeholder
+              <p
+                className="
+                  mt-8
+                  max-w-2xl
+                  text-lg
+                  leading-9
+                  text-secondary
+                "
+              >
+                Research projects, software and experiments that represent my
+                current direction.
               </p>
             </div>
 
@@ -32,48 +53,48 @@ export default function Projects() {
           </div>
         </Reveal>
 
-        <div className="mt-20 grid gap-8 lg:grid-cols-2">
-          {[1, 2].map((item) => (
+        <div className="mt-24 grid gap-8 lg:grid-cols-2">
+          {featuredProjects.map((project, index) => (
             <Reveal
-              key={item}
-              delay={item * 0.1}
+              key={project.title}
+              delay={index * 0.08}
             >
               <Link
                 href="/projeler"
                 className="
                   group
                   overflow-hidden
-                  rounded-[32px]
+                  rounded-[36px]
                   border
                   border-border
                   bg-surface
                   transition-all
                   duration-500
-                  hover:-translate-y-1
+                  hover:-translate-y-2
                   hover:shadow-xl
                 "
               >
                 <div className="aspect-[16/10] bg-neutral-200" />
 
-                <div className="p-8">
+                <div className="p-10">
                   <div className="flex items-center justify-between">
                     <span className="text-xs uppercase tracking-[0.25em] text-secondary">
-                      Research
+                      {project.category}
                     </span>
 
                     <span className="text-sm text-secondary">
-                      2026
+                      {project.year}
                     </span>
                   </div>
 
-                  <h3 className="mt-6 font-serif text-3xl tracking-[-0.04em]">
-                    Placeholder
+                  <h3 className="mt-6 font-serif text-3xl tracking-[-0.05em]">
+                    {project.title}
                   </h3>
 
-                  <div className="mt-10 flex items-center gap-3 text-sm">
+                  <div className="mt-10 flex items-center gap-2 text-sm font-medium">
                     View Project
 
-                    <span className="transition-transform group-hover:translate-x-1">
+                    <span className="transition-transform duration-300 group-hover:translate-x-1">
                       →
                     </span>
                   </div>
