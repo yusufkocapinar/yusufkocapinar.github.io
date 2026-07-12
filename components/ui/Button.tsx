@@ -1,57 +1,15 @@
-import Link from "next/link";
 import { ReactNode } from "react";
 
-type ButtonProps = {
-  href: string;
+type ContainerProps = {
   children: ReactNode;
-  variant?: "primary" | "secondary";
 };
 
-export default function Button({
-  href,
+export default function Container({
   children,
-  variant = "primary",
-}: ButtonProps) {
+}: ContainerProps) {
   return (
-    <Link
-      href={href}
-      className={`
-        inline-flex
-        items-center
-        justify-center
-        rounded-full
-        px-8
-        py-4
-        text-sm
-        font-medium
-        tracking-[0.08em]
-        transition-all
-        duration-500
-        ${
-          variant === "primary"
-            ? `
-              bg-primary
-              text-white
-              hover:-translate-y-1
-              hover:scale-[1.02]
-              hover:shadow-2xl
-              active:scale-[0.98]
-            `
-            : `
-              border
-              border-border
-              bg-white
-              text-primary
-              hover:bg-surface
-              hover:-translate-y-1
-              hover:scale-[1.02]
-              hover:shadow-xl
-              active:scale-[0.98]
-            `
-        }
-      `}
-    >
+    <div className="mx-auto w-full max-w-[1320px] px-6 sm:px-8 lg:px-10 xl:px-12">
       {children}
-    </Link>
+    </div>
   );
 }

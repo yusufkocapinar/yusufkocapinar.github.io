@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import { Inter, Newsreader } from "next/font/google";
-import ScrollProgress from "@/components/layout/ScrollProgress";
+
 import "./globals.css";
 
 import Header from "@/components/layout/Header";
+import Footer from "@/components/layout/Footer";
+import ScrollProgress from "@/components/layout/ScrollProgress";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -18,12 +20,23 @@ const newsreader = Newsreader({
 export const metadata: Metadata = {
   title: {
     default: "YK",
-    template: "%s · YK",
+    template: "%s · Yusuf Kocapınar",
   },
+
   description:
-    "Personal website, archive and digital home of Yusuf Kocapınar.",
+    "Digital home of Yusuf Kocapınar. Research, writing, projects and ideas.",
+
   icons: {
     icon: "/favicon.ico",
+  },
+
+  metadataBase: new URL("https://yusufkocapinar.github.io"),
+
+  openGraph: {
+    title: "Yusuf Kocapınar",
+    description:
+      "Research, writing, projects and ideas.",
+    type: "website",
   },
 };
 
@@ -33,15 +46,20 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body className={`${inter.variable} ${newsreader.variable}`}>
+    <html lang="tr">
+      <body
+        className={`
+          ${inter.variable}
+          ${newsreader.variable}
+        `}
+      >
         <ScrollProgress />
 
-<Header />
-
-{children}
         <Header />
-        {children}
+
+        <main>{children}</main>
+
+        <Footer />
       </body>
     </html>
   );

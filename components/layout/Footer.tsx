@@ -15,7 +15,7 @@ export default function Footer() {
               </h2>
 
               <p className="mt-7 max-w-sm leading-8 text-secondary">
-                {site.title}
+                {site.description}
               </p>
             </div>
 
@@ -32,8 +32,8 @@ export default function Footer() {
             </nav>
           </div>
 
-          <div className="mt-24 flex flex-col gap-3 border-t border-border pt-8 text-sm text-secondary md:flex-row md:justify-between">
-            <span>© 2026 {site.name}</span>
+          <div className="mt-20 flex flex-col gap-4 border-t border-border pt-8 text-sm text-secondary md:flex-row md:items-center md:justify-between">
+            <span>© {new Date().getFullYear()} {site.name}</span>
 
             <span>Built with Next.js & Tailwind CSS.</span>
           </div>

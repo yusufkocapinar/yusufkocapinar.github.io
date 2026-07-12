@@ -2,10 +2,13 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 
+import Container from "@/components/ui/Container";
 import site from "@/data/site";
 
 export default function Header() {
+  const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
@@ -36,51 +39,59 @@ export default function Header() {
         }
       `}
     >
-      <div className="mx-auto flex h-20 w-full max-w-[1320px] items-center justify-between px-6 sm:px-8 lg:px-10 xl:px-12">
-        <Link
-          href="/"
-          className="
-            font-serif
-            text-[40px]
-            leading-none
-            tracking-[-0.08em]
-            transition-opacity
-            duration-300
-            hover:opacity-70
-          "
-        >
-          {site.initials}
-        </Link>
+      <Container>
+        <div className="flex h-20 items-center justify-between">
+          <Link
+            href="/"
+            className="
+              font-serif
+              text-[40px]
+              leading-none
+              tracking-[-0.08em]
+              transition-opacity
+              duration-300
+              hover:opacity-70
+            "
+          >
+            {site.initials}
+          </Link>
 
-        <nav className="hidden items-center gap-10 md:flex">
-          {site.navigation.map((item) => (
-            <Link
-              key={item.label}
-              href={item.href}
-              className="
-                relative
-                text-[15px]
-                tracking-[0.04em]
-                text-secondary
-                transition-colors
-                duration-300
-                hover:text-primary
-                after:absolute
-                after:left-0
-                after:-bottom-1
-                after:h-px
-                after:w-0
-                after:bg-primary
-                after:transition-all
-                after:duration-300
-                hover:after:w-full
-              "
-            >
-              {item.label}
-            </Link>
-          ))}
-        </nav>
-      </div>
+          <nav className="hidden items-center gap-10 md:flex">
+            {site.navigation.map((item) => {
+              const active = pathname === item.href;
+
+              return (
+                <Link
+                  key={item.label}
+                  href={item.href}
+                  aria-current={active ? "page" : undefined}
+                  className={`
+                    relative
+                    text-[15px]
+                    tracking-[0.04em]
+                    transition-all
+                    duration-300
+                    after:absolute
+                    after:left-0
+                    after:-bottom-1
+                    after:h-px
+                    after:bg-primary
+                    after:transition-all
+                    after:duration-300
+                    ${
+                      active
+                        ? "text-primary after:w-full"
+                        : "text-secondary after:w-0 hover:text-primary hover:after:w-full"
+                    }
+                  `}
+                >
+                  {item.label}
+                </Link>
+              );
+            })}
+          </nav>
+        </div>
+      </Container>
     </header>
   );
 }

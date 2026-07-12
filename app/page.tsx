@@ -1,25 +1,19 @@
-import Hero from "@/components/home/hero/Hero";
-import About from "@/components/home/About";
-import Writing from "@/components/home/Writing";
-import Projects from "@/components/home/Projects";
-import Now from "@/components/home/Now";
+// app/page.tsx
 
-import Footer from "@/components/layout/Footer";
+import About from "@/components/home/about/About";
+import Hero from "@/components/home/hero/Hero";
+import Now from "@/components/home/now/Now";
+import FeaturedProjects from "@/components/home/projects/FeaturedProjects";
+import FeaturedWriting from "@/components/home/writing/FeaturedWriting";
 
 export default function HomePage() {
   return (
-    <main>
+    <>
       <Hero />
-
       <About />
-
-      <Writing />
-
-      <Projects />
-
+      <FeaturedProjects />
+      <FeaturedWriting />
       <Now />
-
-      <Footer />
-    </main>
+    </>
   );
 }

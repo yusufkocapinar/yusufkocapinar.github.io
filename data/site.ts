@@ -1,31 +1,47 @@
-const site = {
+// data/site.ts
+
+export const site = {
   name: "Yusuf Kocapınar",
 
-  initials: "YK",
+  shortName: "YK",
 
-  title: "Digital Archive",
+  title: "Yusuf Kocapınar",
 
   description:
-    "Personal website, archive and digital home of Yusuf Kocapınar.",
+    "Bilim, yazılım ve tasarımın kesişiminde üreten bir biyomühendislik öğrencisinin dijital evi.",
+
+  url: "https://yusufkocapinar.com",
+
+  locale: "tr_TR",
+
+  email: "hello@yusufkocapinar.com",
+
+  github: "https://github.com/yusufkocapinar",
+
+  linkedin: "https://linkedin.com/in/yusufkocapinar",
+
+  instagram: "https://instagram.com/tangerine.pov",
+
+  author: {
+    name: "Yusuf Kocapınar",
+  },
 
   navigation: [
     {
-      label: "About",
-      href: "/hakkimda",
-    },
-    {
-      label: "Writing",
+      title: "Yazılar",
       href: "/yazilar",
     },
     {
-      label: "Projects",
+      title: "Projeler",
       href: "/projeler",
     },
     {
-      label: "Now",
+      title: "Hakkımda",
+      href: "/hakkimda",
+    },
+    {
+      title: "Now",
       href: "/now",
     },
   ],
 };
-
-export default site;
