@@ -1,66 +1,50 @@
 import type { Metadata } from "next";
-import { Inter, Newsreader } from "next/font/google";
-
+import { Newsreader, Inter } from "next/font/google";
 import "./globals.css";
-
-import Header from "@/components/layout/Header";
-import Footer from "@/components/layout/Footer";
-import ScrollProgress from "@/components/layout/ScrollProgress";
-
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-inter",
-});
+import { SITE_NAME, SITE_TAGLINE, SITE_URL } from "@/lib/config";
 
 const newsreader = Newsreader({
   subsets: ["latin"],
   variable: "--font-newsreader",
+  display: "swap",
+});
+
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-inter",
+  display: "swap",
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: "YK",
-    template: "%s · Yusuf Kocapınar",
+    default: `${SITE_NAME} — Kişisel Arşiv`,
+    template: `%s — ${SITE_NAME}`,
   },
-
-  description:
-    "Digital home of Yusuf Kocapınar. Research, writing, projects and ideas.",
-
-  icons: {
-    icon: "/favicon.ico",
-  },
-
-  metadataBase: new URL("https://yusufkocapinar.github.io"),
-
+  description: SITE_TAGLINE,
   openGraph: {
-    title: "Yusuf Kocapınar",
-    description:
-      "Research, writing, projects and ideas.",
+    title: `${SITE_NAME} — Kişisel Arşiv`,
+    description: SITE_TAGLINE,
+    url: SITE_URL,
+    siteName: SITE_NAME,
+    locale: "tr_TR",
     type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${SITE_NAME} — Kişisel Arşiv`,
+    description: SITE_TAGLINE,
   },
 };
 
 export default function RootLayout({
   children,
-}: Readonly<{
+}: {
   children: React.ReactNode;
-}>) {
+}) {
   return (
-    <html lang="tr">
-      <body
-        className={`
-          ${inter.variable}
-          ${newsreader.variable}
-        `}
-      >
-        <ScrollProgress />
-
-        <Header />
-
-        <main>{children}</main>
-
-        <Footer />
-      </body>
+    <html lang="tr" className={`${newsreader.variable} ${inter.variable}`}>
+      <body>{children}</body>
     </html>
   );
 }

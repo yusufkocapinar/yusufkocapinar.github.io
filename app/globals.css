@@ -1,116 +1,37 @@
-@import "tailwindcss";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
-@theme {
-  --color-background: #f8f5f0;
-  --color-surface: #f2ede5;
-  --color-primary: #2e2a27;
-  --color-secondary: #6b6259;
-  --color-border: #ddd4c7;
-
-  --font-sans: var(--font-inter);
-  --font-serif: var(--font-newsreader);
-
-  --ease-premium: cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-:root {
-  --background: #f8f5f0;
-  --foreground: #2e2a27;
-
-  --hero-text: #ffffff;
-  --hero-text-muted: rgba(255, 255, 255, 0.8);
-
-  --hero-overlay: rgba(0, 0, 0, 0.65);
-}
-
-html {
-  scroll-behavior: smooth;
-  scroll-padding-top: 6rem;
-}
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-
-  font-family: var(--font-sans);
-
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-
-  overflow-x: hidden;
-}
-
-.font-serif {
-  font-family: var(--font-serif);
-}
-
-::selection {
-  background: var(--color-border);
-  color: var(--color-primary);
-}
-
-a {
-  color: inherit;
-  text-decoration: none;
-}
-
-img {
-  user-select: none;
-  -webkit-user-drag: none;
-}
-
-section {
-  position: relative;
-}
-
-.section-padding {
-  padding-block: clamp(7rem, 10vw, 11rem);
-}
-
-.content-width {
-  max-width: 56rem;
-}
-
-.content-narrow {
-  max-width: 42rem;
-}
-
-.premium-shadow {
-  box-shadow:
-    0 24px 60px rgba(0, 0, 0, 0.05),
-    0 8px 20px rgba(0, 0, 0, 0.04);
-}
-
-.glass {
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-}
-
-@keyframes float {
-  0%,
-  100% {
-    transform: translateY(0);
+@layer base {
+  html {
+    scroll-behavior: smooth;
   }
 
-  50% {
-    transform: translateY(-8px);
+  body {
+    @apply bg-bg text-ink font-body antialiased;
+  }
+
+  ::selection {
+    background-color: #DDD4C7;
+    color: #2E2A27;
+  }
+
+  a {
+    @apply underline-offset-4;
+  }
+
+  :focus-visible {
+    outline: 2px solid #2E2A27;
+    outline-offset: 2px;
   }
 }
 
-.float {
-  animation: float 8s ease-in-out infinite;
-}
+@layer utilities {
+  .container-archive {
+    @apply mx-auto w-full max-w-archive px-6 sm:px-8;
+  }
 
-.fade-up {
-  opacity: 0;
-  transform: translateY(24px);
-
-  animation: fadeUp 0.8s ease forwards;
-}
-
-@keyframes fadeUp {
-  to {
-    opacity: 1;
-    transform: translateY(0);
+  .hairline {
+    @apply border-line;
   }
 }

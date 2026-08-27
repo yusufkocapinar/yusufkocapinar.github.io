@@ -1,0 +1,37 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-bg text-ink font-body antialiased;
+  }
+
+  ::selection {
+    background-color: #DDD4C7;
+    color: #2E2A27;
+  }
+
+  a {
+    @apply underline-offset-4;
+  }
+
+  :focus-visible {
+    outline: 2px solid #2E2A27;
+    outline-offset: 2px;
+  }
+}
+
+@layer utilities {
+  .container-archive {
+    @apply mx-auto w-full max-w-archive px-6 sm:px-8;
+  }
+
+  .hairline {
+    @apply border-line;
+  }
+}
