@@ -1,0 +1,25 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import SayfaBasi from '../../components/SayfaBasi.astro';
+import { kitaplar, kisaTarih } from '../../lib/site';
+
+const liste = await kitaplar();
+const ogeler = await Promise.all(liste.map(async (k) => ({ k, Icerik: (await render(k)).Content, dolu: !!k.body?.trim() })));
+---
+<Base title="Kitaplık" aktif="kitaplik">
+<SayfaBasi ust="Raf" baslik="Okuduğum" vurgu="kitaplar" aciklama="Okuduklarım, yarım bıraktıklarım ve altını çizdiklerim." />
+<section class="pg-body">
+{ogeler.length === 0 && <p class="empty">Raf şimdilik boş.</p>}
+{ogeler.map(({ k, Icerik, dolu }) => (
+  <div class="ent" id={k.id}>
+    <span class="cap">{kisaTarih(k.data.tarih)}</span>
+    <div>
+      <h2>{k.data.baslik} <span class="yz">· {k.data.yazar}</span></h2>
+      {dolu && <div class="prose" style="font-size:16.5px;color:#6E6559;margin-top:8px"><Icerik /></div>}
+    </div>
+    <span class="tags"><span class:list={['tag', { on: k.data.durum === 'okuyorum' }]}>{k.data.durum}</span></span>
+  </div>
+))}
+</section>
+</Base>

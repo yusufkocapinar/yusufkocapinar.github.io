@@ -1,0 +1,47 @@
+---
+import Base from '../../layouts/Base.astro';
+import SayfaBasi from '../../components/SayfaBasi.astro';
+import AkisListesi from '../../components/AkisListesi.astro';
+import HalFiltresi from '../../components/HalFiltresi.astro';
+import { HALLER } from '../../lib/haller';
+import { akis, belgeler, kitaplar, HAL_ADLARI, dosyaTuru, kisaTarih } from '../../lib/site';
+
+export function getStaticPaths() {
+  return HALLER.map((hal) => ({ params: { hal } }));
+}
+const { hal } = Astro.params;
+const girdiler = (await akis()).filter((e) => e.data.haller.includes(hal as never));
+const kitapListesi = hal === 'raf' ? await kitaplar() : [];
+const dosyalar = (await belgeler()).filter((b) => b.data.haller.includes(hal as never));
+---
+<Base title={HAL_ADLARI[hal]}>
+<SayfaBasi ust="Hâl" baslik={HAL_ADLARI[hal]} aciklama="Bu hâle ait yazılar, notlar, işler ve belgeler; hepsi tek akışta." />
+<section class="pg-body">
+<HalFiltresi aktif={hal} />
+{(girdiler.length > 0 || kitapListesi.length === 0) && <AkisListesi girdiler={girdiler} turGoster bos="Bu hâlde henüz bir şey yok." />}
+{kitapListesi.length > 0 && (
+  <div>
+  {kitapListesi.map((k) => (
+    <a class="ent" href={`/kitaplik/#${k.id}`}>
+      <span class="cap">{kisaTarih(k.data.tarih)}</span>
+      <div><h2>{k.data.baslik} <span class="yz">· {k.data.yazar}</span></h2></div>
+      <span class="tags"><span class="tag">{k.data.durum}</span></span>
+    </a>
+  ))}
+  </div>
+)}
+{dosyalar.length > 0 && (
+  <div style="margin-top:56px">
+  <span class="cap">Belgeler</span>
+  <div style="margin-top:14px">
+  {dosyalar.map((b) => (
+    <div class="ent">
+      <span class="cap">{b.data.tarih.getUTCFullYear()}</span>
+      <div><h2>{b.data.baslik}</h2>{b.data.aciklama && <p>{b.data.aciklama}</p>}</div>
+      <a class="dl" href={b.data.dosya} download>İndir · {dosyaTuru(b.data.dosya)}</a>
+    </div>
+  ))}
+  </div></div>
+)}
+</section>
+</Base>

@@ -1,0 +1,25 @@
+---
+import Base from '../../layouts/Base.astro';
+import SayfaBasi from '../../components/SayfaBasi.astro';
+import { belgeler, dosyaTuru, HAL_ADLARI } from '../../lib/site';
+const liste = await belgeler();
+---
+<Base title="Belgeler" aktif="belgeler">
+<SayfaBasi ust="Arşiv" baslik="Arşivdeki" vurgu="belgeler" aciklama="Tez, sunumlar, notlar. PDF ve Word dosyalarını buradan indirebilirsin." />
+<section class="pg-body">
+{liste.length === 0 && <p class="empty">Henüz belge yok.</p>}
+{liste.map((b) => (
+  <div class="ent">
+    <span class="cap">{b.data.tarih.getUTCFullYear()}</span>
+    <div>
+      <h2>{b.data.baslik}</h2>
+      {b.data.aciklama && <p>{b.data.aciklama}</p>}
+    </div>
+    <span class="tags">
+      {b.data.haller.map((h) => <a class="tag" href={`/haller/${h}/`}>{HAL_ADLARI[h]}</a>)}
+      <a class="dl" href={b.data.dosya} download>İndir · {dosyaTuru(b.data.dosya)}</a>
+    </span>
+  </div>
+))}
+</section>
+</Base>

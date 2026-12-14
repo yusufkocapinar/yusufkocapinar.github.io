@@ -1,0 +1,21 @@
+---
+import { getEntry, render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import SayfaBasi from '../components/SayfaBasi.astro';
+import { ayYil } from '../lib/site';
+import { satir } from '../lib/satir';
+const s = await getEntry('sayfalar', 'simdi');
+if (!s) throw new Error('simdi.md gerekli');
+const { Content } = await render(s);
+---
+<Base title="Şimdi">
+<SayfaBasi ust={s.data.guncelleme ? `Son güncelleme · ${ayYil(s.data.guncelleme)}` : 'Şimdi'} baslik="Bu" vurgu="aralar" />
+<section class="pg-body">
+<div style="display:flex;flex-direction:column;max-width:900px">
+{(s.data.maddeler ?? []).map((m, i, arr) => (
+  <div class="r-row" style={`display:grid;grid-template-columns:170px 1fr;padding:24px 0;border-top:1px solid rgba(34,30,25,.14)${i === arr.length - 1 ? ';border-bottom:1px solid rgba(34,30,25,.14)' : ''}`}><span class="cap" style="padding-top:6px">{m.etiket}</span><span class="f" style="font-size:23px;font-weight:300;line-height:1.45" set:html={satir(m.metin)}></span></div>
+))}
+</div>
+<div class="prose" style="max-width:640px;margin-top:48px;font-size:18px;color:#6E6559"><Content /></div>
+</section>
+</Base>

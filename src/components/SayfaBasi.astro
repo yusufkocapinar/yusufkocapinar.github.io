@@ -1,0 +1,10 @@
+---
+interface Props { ust: string; baslik: string; vurgu?: string; aciklama?: string }
+const { ust, baslik, vurgu, aciklama } = Astro.props;
+---
+<section class="pg-head">
+<span class="cap">{ust}</span>
+<h1>{baslik}{vurgu && <Fragment> <em>{vurgu}</em></Fragment>}</h1>
+{aciklama && <p>{aciklama}</p>}
+<slot />
+</section>

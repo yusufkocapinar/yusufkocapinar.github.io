@@ -1,0 +1,15 @@
+---
+import Base from '../../layouts/Base.astro';
+import SayfaBasi from '../../components/SayfaBasi.astro';
+import AkisListesi from '../../components/AkisListesi.astro';
+import HalFiltresi from '../../components/HalFiltresi.astro';
+import { akis } from '../../lib/site';
+const girdiler = (await akis()).filter((e) => e.data.tur === 'not');
+---
+<Base title="Notlar" aktif={null}>
+<SayfaBasi ust="Defter" baslik="Kısa" vurgu="notlar" aciklama="Okurken, çalışırken, düşünürken aldığım küçük notlar." />
+<section class="pg-body">
+<HalFiltresi />
+<AkisListesi girdiler={girdiler} />
+</section>
+</Base>

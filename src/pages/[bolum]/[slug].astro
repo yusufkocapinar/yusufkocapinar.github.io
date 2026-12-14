@@ -1,0 +1,31 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { akis, uzunTarih, HAL_ADLARI, TUR_BOLUM, BOLUM_ADI } from '../../lib/site';
+
+export async function getStaticPaths() {
+  const girdiler = await akis();
+  return girdiler.map((e) => ({
+    params: { bolum: TUR_BOLUM[e.data.tur], slug: e.id },
+    props: { e },
+  }));
+}
+const { e } = Astro.props;
+const { Content } = await render(e);
+const bolum = TUR_BOLUM[e.data.tur];
+const DONUS = { yazilar: 'Yazılara', notlar: 'Notlara', isler: 'İşlere' } as const;
+---
+<Base title={e.data.baslik} description={e.data.ozet ?? undefined} aktif={bolum === 'yazilar' ? 'yazilar' : null}>
+<article class="article">
+<header>
+<span class="cap"><a href={`/${bolum}/`}>{BOLUM_ADI[bolum]}</a> · {uzunTarih(e.data.tarih)}</span>
+<h1>{e.data.baslik}</h1>
+{e.data.haller.length > 0 && (
+  <div class="meta">{e.data.haller.map((h) => <a class="tag" href={`/haller/${h}/`}>{HAL_ADLARI[h]}</a>)}</div>
+)}
+</header>
+{e.data.kapak && <img class="kapak" src={e.data.kapak} alt="" />}
+<div class="prose"><Content /></div>
+<a class="lnk back" href={`/${bolum}/`}>{DONUS[bolum]} dön <i></i></a>
+</article>
+</Base>

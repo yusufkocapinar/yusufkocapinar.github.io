@@ -1,0 +1,9 @@
+---
+import { HALLER } from '../lib/haller';
+import { HAL_ADLARI } from '../lib/site';
+interface Props { aktif?: string }
+const { aktif } = Astro.props;
+---
+<nav class="filters" aria-label="Hâller">
+{HALLER.map((h) => <a class:list={['tag', { on: h === aktif }]} href={`/haller/${h}/`}>{HAL_ADLARI[h]}</a>)}
+</nav>

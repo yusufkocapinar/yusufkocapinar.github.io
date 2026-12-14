@@ -1,0 +1,147 @@
+---
+import { getEntry } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Portre from '../components/Portre.astro';
+import { akis, belgeler, kitaplar, kisaTarih, ayYil, akisUrl, dosyaTuru } from '../lib/site';
+import { satir } from '../lib/satir';
+
+const giris = await getEntry('sayfalar', 'giris');
+const simdi = await getEntry('sayfalar', 'simdi');
+if (!giris || !simdi) throw new Error('giris.md ve simdi.md gerekli');
+
+const tumAkis = await akis();
+const tumBelgeler = await belgeler();
+const tumKitaplar = await kitaplar();
+
+type Satir = { baslik: string; sag: string; url: string; tarih: Date };
+const akisSatiri = (e: (typeof tumAkis)[number]): Satir => ({
+  baslik: e.data.baslik, sag: kisaTarih(e.data.tarih), url: akisUrl(e), tarih: e.data.tarih,
+});
+const belgeSatiri = (b: (typeof tumBelgeler)[number]): Satir => ({
+  baslik: b.data.baslik, sag: `${dosyaTuru(b.data.dosya)} · ${b.data.tarih.getUTCFullYear()}`, url: '/belgeler/', tarih: b.data.tarih,
+});
+const halListesi = (hal: string, adet = 2) =>
+  [
+    ...tumAkis.filter((e) => e.data.haller.includes(hal as never)).map(akisSatiri),
+    ...tumBelgeler.filter((b) => b.data.haller.includes(hal as never)).map(belgeSatiri),
+  ]
+    .sort((a, b) => b.tarih.valueOf() - a.tarih.valueOf())
+    .slice(0, adet);
+
+const medya = halListesi('medya');
+const biyo = halListesi('biyomuhendislik');
+const yazilar = tumAkis.filter((e) => e.data.tur === 'yazi');
+const kalem = yazilar.slice(0, 2).map(akisSatiri);
+const raf = tumKitaplar.slice(0, 2);
+
+// Kalem kartındaki kâğıt: en son yazının başlığı ve ilk cümleleri.
+const sonYazi = yazilar[0];
+let sonYaziMetni = '';
+if (sonYazi) {
+  const ham = (sonYazi.data.ozet ?? sonYazi.body ?? '').replace(/[#>*_`\[\]]/g, '').replace(/\s+/g, ' ').trim();
+  sonYaziMetni = ham.length > 120 ? ham.slice(0, 120).replace(/\s+\S*$/, '') + '…' : ham;
+}
+const roller = giris.data.roller ?? [];
+---
+<Base aktif="giris">
+<section class="r-hero" style="position:relative;display:grid;grid-template-columns:1.35fr 1fr;gap:80px;align-items:center;padding:110px 120px 90px">
+<div style="display:flex;flex-direction:column;gap:34px">
+<span class="cap">{giris.data.ust_satir}</span>
+<h1 class="f r-h1" style="margin:0;font-weight:300;font-size:74px;line-height:1.04;letter-spacing:-0.035em">{giris.data.baslik}<br></h1>
+<p class="f" style="margin:0;font-size:23px;line-height:1.5;font-weight:300;max-width:560px;color:#4A433A">{giris.data.giris_metni}</p>
+<div style="display:flex;gap:26px;align-items:center;font-size:13px;color:#6E6559;margin-top:6px">
+{roller.map((r, i) => (
+  <Fragment>{i > 0 && <span style="width:4px;height:4px;background:#A4472C;transform:rotate(45deg)"></span>}<span>{r}</span></Fragment>
+))}
+</div>
+</div>
+<Portre portre={giris.data.portre} />
+</section>
+
+<div class="r-pad r-divider" style="position:relative;display:flex;align-items:center;gap:22px;padding:0 120px 60px">
+<span class="cap">Hâller</span><span style="flex:1;height:1px;background:rgba(34,30,25,.18)"></span><span class="f it" style="font-size:16px;color:#6E6559">dört oda, tek ev</span>
+</div>
+
+<section class="r-pad r-cards" style="position:relative;padding:0 120px 130px;display:grid;grid-template-columns:1fr 1fr;gap:22px">
+
+<div class="card" style="background:#E8C9B8;color:#3A1F14">
+<span class="big">01</span>
+<span class="cap" style="color:#7A4630">İş</span>
+<h3>Medya</h3>
+<p>Haber, kurgu, sosyal medya. Ekranın arkasında olup bitenler.</p>
+<div class="art"><svg width="380" height="170" viewBox="0 0 380 170" fill="none" stroke="#3A1F14" stroke-width="1.2" opacity=".75">
+<rect x="8" y="30" width="364" height="110" rx="2"></rect><g stroke-width="1">
+<rect x="20" y="40" width="10" height="8"></rect><rect x="20" y="122" width="10" height="8"></rect><rect x="350" y="40" width="10" height="8"></rect><rect x="350" y="122" width="10" height="8"></rect></g>
+<rect x="44" y="44" width="92" height="82" fill="#3A1F14" fill-opacity=".08"></rect><rect x="144" y="44" width="92" height="82" fill="#3A1F14" fill-opacity=".16"></rect><rect x="244" y="44" width="92" height="82" fill="#3A1F14" fill-opacity=".08"></rect>
+<circle cx="190" cy="78" r="16"></circle><path d="M144 112c30-14 60-14 92 0"></path><path d="M60 110l20-22 18 16 16-12 22 18"></path><path d="M262 66h56M262 78h40M262 90h48"></path>
+</svg></div>
+{medya.map((s) => <a class="li" href={s.url}><span>{s.baslik}</span><span>{s.sag}</span></a>)}
+<a class="lnk" href="/isler/">İşlere bak <i></i></a>
+</div>
+
+<div class="card" style="background:#CFD3E0;color:#1D2238">
+<span class="big">02</span>
+<span class="cap" style="color:#4D5577">Okul</span>
+<h3>Biyomühendislik</h3>
+<p>Okuduğum alan. Sistem biyolojisine ve biyoinformatiğe hâlâ meraklıyım.</p>
+<div class="art"><svg width="380" height="170" viewBox="0 0 380 170" fill="none" stroke="#1D2238" stroke-width="1.2" opacity=".75">
+<path d="M10 85 C 40 25, 70 25, 100 85 S 160 145, 190 85 S 250 25, 280 85 S 340 145, 370 85"></path>
+<path d="M10 85 C 40 145, 70 145, 100 85 S 160 25, 190 85 S 250 145, 280 85 S 340 25, 370 85"></path>
+<g stroke-width=".8" opacity=".7"><path d="M28 55v60M46 44v82M64 44v82M82 55v60M118 55v60M136 44v82M154 44v82M172 55v60M208 55v60M226 44v82M244 44v82M262 55v60M298 55v60M316 44v82M334 44v82M352 55v60"></path></g>
+<circle cx="100" cy="85" r="3" fill="#1D2238"></circle><circle cx="190" cy="85" r="3" fill="#1D2238"></circle><circle cx="280" cy="85" r="3" fill="#1D2238"></circle>
+</svg></div>
+{biyo.map((s) => <a class="li" href={s.url}><span>{s.baslik}</span><span>{s.sag}</span></a>)}
+<a class="lnk" href="/notlar/">Notlara bak <i></i></a>
+</div>
+
+<div class="card" style="background:#E6D9AE;color:#33290E">
+<span class="big">03</span>
+<span class="cap" style="color:#7A6628">Kalem</span>
+<h3>Yazdıklarım</h3>
+<p>Denemeler, kısa notlar, aklıma takılanlar. Belli bir konusu yok.</p>
+<div class="art"><div style="position:relative;width:360px;height:170px">
+<div style="position:absolute;left:30px;top:14px;width:300px;height:156px;background:#F7F1E1;transform:rotate(-3deg);box-shadow:0 1px 0 rgba(0,0,0,.05)"></div>
+<div style="position:absolute;left:30px;top:8px;width:300px;height:162px;background:#FBF8EF;padding:22px 26px;box-sizing:border-box;box-shadow:0 12px 30px rgba(51,41,14,.12)">
+{sonYazi && (
+  <Fragment>
+  <div class="f it" style="font-size:19px;line-height:1.2;margin-bottom:10px">{sonYazi.data.baslik}</div>
+  <div class="f" style="font-size:12.5px;line-height:1.6;color:#5B5039"><span style="float:left;font-size:38px;line-height:.9;padding-right:6px;color:#A4472C">{sonYaziMetni.charAt(0)}</span>{sonYaziMetni.slice(1)}</div>
+  </Fragment>
+)}
+</div></div></div>
+{kalem.map((s) => <a class="li" href={s.url}><span>{s.baslik}</span><span>{s.sag}</span></a>)}
+<a class="lnk" href="/yazilar/">Yazıları oku <i></i></a>
+</div>
+
+<div class="card" style="background:#C9D6C6;color:#17291A">
+<span class="big">04</span>
+<span class="cap" style="color:#47634A">Raf</span>
+<h3>Okuduklarım</h3>
+<p>Kitaplığım. Okuduklarım, yarım bıraktıklarım ve altını çizdiklerim.</p>
+<div class="art"><div style="display:flex;align-items:flex-end;gap:5px;height:170px">
+<div style="width:34px;height:150px;background:#2F4A33;color:#E9E2D0;writing-mode:vertical-rl;transform:rotate(180deg);font-family:Fraunces,serif;font-size:13px;display:flex;align-items:center;justify-content:center">Tutunamayanlar</div>
+<div style="width:26px;height:128px;background:#A4472C;color:#F4EFE6;writing-mode:vertical-rl;transform:rotate(180deg);font-family:Fraunces,serif;font-size:12px;display:flex;align-items:center;justify-content:center">Gen</div>
+<div style="width:40px;height:162px;background:#EDE6D5;color:#17291A;writing-mode:vertical-rl;transform:rotate(180deg);font-family:Fraunces,serif;font-style:italic;font-size:13px;display:flex;align-items:center;justify-content:center;border:1px solid rgba(23,41,26,.25)">Sapiens</div>
+<div style="width:30px;height:138px;background:#6B7F68;color:#F4EFE6;writing-mode:vertical-rl;transform:rotate(180deg);font-family:Fraunces,serif;font-size:12px;display:flex;align-items:center;justify-content:center">Kürk Mantolu Madonna</div>
+<div style="width:36px;height:120px;background:#D8B86A;color:#33290E;writing-mode:vertical-rl;transform:rotate(180deg);font-family:Fraunces,serif;font-size:12px;display:flex;align-items:center;justify-content:center">Saatleri Ayarlama</div>
+<div style="width:30px;height:146px;background:#2C2A26;color:#E9E2D0;transform:rotate(7deg);transform-origin:bottom left;margin-left:4px"></div>
+</div></div>
+{raf.map((k) => <a class="li" href="/kitaplik/"><span>{k.data.baslik} · {k.data.yazar}</span><span>{k.data.durum}</span></a>)}
+<a class="lnk" href="/kitaplik/">Kitaplığa gir <i></i></a>
+</div>
+
+</section>
+
+<section class="r-now" style="position:relative;padding:110px 120px;display:grid;grid-template-columns:1fr 1.7fr;gap:96px;border-top:1px solid rgba(34,30,25,.12)">
+<div style="display:flex;flex-direction:column;gap:14px">
+<span class="cap">05 · Şimdi</span>
+<h2 class="f" style="margin:0;font-size:56px;font-weight:300;letter-spacing:-0.03em;line-height:1"><a href="/simdi/">Bu <span class="it" style="color:#A4472C">aralar</span></a></h2>
+{simdi.data.guncelleme && <p class="f it" style="margin:6px 0 0;font-size:17px;color:#6E6559">Son güncelleme: {ayYil(simdi.data.guncelleme)}</p>}
+</div>
+<div style="display:flex;flex-direction:column">
+{(simdi.data.maddeler ?? []).map((m, i, arr) => (
+  <div class="r-row" style={`display:grid;grid-template-columns:170px 1fr;padding:24px 0;border-top:1px solid rgba(34,30,25,.14)${i === arr.length - 1 ? ';border-bottom:1px solid rgba(34,30,25,.14)' : ''}`}><span class="cap" style="padding-top:6px">{m.etiket}</span><span class="f" style="font-size:23px;font-weight:300;line-height:1.45" set:html={satir(m.metin)}></span></div>
+))}
+</div>
+</section>
+</Base>
