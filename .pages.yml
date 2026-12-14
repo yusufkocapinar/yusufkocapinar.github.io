@@ -1,0 +1,240 @@
+# Pages CMS yapılandırması: https://app.pagescms.org
+# Yusuf'un yönetim paneli. Burada yapılan her kayıt depoya commit olur,
+# GitHub Actions siteyi birkaç dakika içinde yeniden yayınlar.
+
+media:
+  - name: gorseller
+    label: Görseller
+    input: public/medya
+    output: /medya
+    categories: [image]
+  - name: belgeler
+    label: Belgeler (PDF, Word…)
+    input: public/belgeler
+    output: /belgeler
+    categories: [document, spreadsheet, compressed]
+
+content:
+  # ---------- Tek akış: yazılar, notlar, işler ----------
+  - name: akis
+    label: Akış (yazı, not, iş)
+    type: collection
+    path: src/content/akis
+    filename: "{primary}.md"
+    view:
+      fields: [baslik, tur, tarih, taslak]
+      primary: baslik
+    fields:
+      - name: baslik
+        label: Başlık
+        type: string
+        required: true
+      - name: tarih
+        label: Tarih
+        type: date
+        required: true
+      - name: tur
+        label: Tür
+        type: select
+        description: Hangi sayfada görüneceğini belirler (Yazılar, Notlar ya da İşler).
+        default: yazi
+        options:
+          values:
+            - { value: yazi, label: Yazı }
+            - { value: not, label: Not }
+            - { value: is, label: İş }
+      - name: haller
+        label: Hâller
+        type: select
+        description: Bu içerik hangi odalara ait? Birden fazla seçebilirsin.
+        options:
+          multiple: true
+          values:
+            - { value: medya, label: Medya }
+            - { value: biyomuhendislik, label: Biyomühendislik }
+            - { value: kalem, label: Yazdıklarım }
+            - { value: raf, label: Okuduklarım }
+      - name: ozet
+        label: Kısa özet
+        type: text
+        description: Listelerde başlığın altında görünür.
+      - name: kapak
+        label: Kapak görseli
+        type: image
+        options:
+          media: gorseller
+      - name: taslak
+        label: Taslak (yayında görünmesin)
+        type: boolean
+        default: false
+      - name: body
+        label: Metin
+        type: rich-text
+        options:
+          media: gorseller
+
+  # ---------- Kitaplık ----------
+  - name: kitaplar
+    label: Kitaplık
+    type: collection
+    path: src/content/kitaplar
+    filename: "{primary}.md"
+    view:
+      fields: [baslik, yazar, durum]
+      primary: baslik
+    fields:
+      - name: baslik
+        label: Kitabın adı
+        type: string
+        required: true
+      - name: yazar
+        label: Yazar
+        type: string
+        required: true
+      - name: durum
+        label: Durum
+        type: select
+        default: okuyorum
+        options:
+          values: [okuyorum, bitti, yarım kaldı, sırada]
+      - name: tarih
+        label: Tarih
+        type: date
+        required: true
+      - name: kapak
+        label: Kapak görseli
+        type: image
+        options:
+          media: gorseller
+      - name: taslak
+        label: Taslak
+        type: boolean
+        default: false
+      - name: body
+        label: Notlarım ve altını çizdiklerim
+        type: rich-text
+        options:
+          media: gorseller
+
+  # ---------- Belgeler (PDF / Word indirme) ----------
+  - name: belgeler
+    label: Belgeler
+    type: collection
+    path: src/content/belgeler
+    filename: "{primary}.md"
+    view:
+      fields: [baslik, tarih]
+      primary: baslik
+    fields:
+      - name: baslik
+        label: Başlık
+        type: string
+        required: true
+      - name: aciklama
+        label: Kısa açıklama
+        type: text
+      - name: tarih
+        label: Tarih
+        type: date
+        required: true
+      - name: dosya
+        label: Dosya (PDF, Word…)
+        type: file
+        required: true
+        options:
+          media: belgeler
+          extensions: [pdf, doc, docx, ppt, pptx, xls, xlsx, odt, epub, zip]
+      - name: haller
+        label: Hâller
+        type: select
+        options:
+          multiple: true
+          values:
+            - { value: medya, label: Medya }
+            - { value: biyomuhendislik, label: Biyomühendislik }
+            - { value: kalem, label: Yazdıklarım }
+            - { value: raf, label: Okuduklarım }
+      - name: taslak
+        label: Taslak
+        type: boolean
+        default: false
+
+  # ---------- Tekil sayfalar ----------
+  - name: giris
+    label: Giriş sayfası
+    type: file
+    path: src/content/sayfalar/giris.md
+    fields:
+      - name: baslik
+        label: Büyük başlık
+        type: string
+        required: true
+      - name: ust_satir
+        label: Üst satır (yer · tarih)
+        type: string
+      - name: giris_metni
+        label: Tanıtım paragrafı
+        type: text
+      - name: roller
+        label: Roller
+        type: string
+        list: true
+      - name: portre
+        label: Portre fotoğrafı
+        type: image
+        description: Boş bırakılırsa yer tutucu siluet görünür. Fotoğraf siyah-beyaz gösterilir.
+        options:
+          media: gorseller
+
+  - name: simdi
+    label: Şimdi (Bu aralar)
+    type: file
+    path: src/content/sayfalar/simdi.md
+    fields:
+      - name: baslik
+        label: Başlık
+        type: string
+        required: true
+      - name: guncelleme
+        label: Son güncelleme
+        type: date
+      - name: maddeler
+        label: Maddeler
+        type: object
+        list: true
+        description: "Metinde *italik* ve [bağlantı](/belgeler/) yazabilirsin."
+        fields:
+          - name: etiket
+            label: Etiket
+            type: string
+          - name: metin
+            label: Metin
+            type: string
+      - name: body
+        label: Alt not
+        type: rich-text
+        options:
+          media: gorseller
+
+  - name: hakkimda
+    label: Hakkımda
+    type: file
+    path: src/content/sayfalar/hakkimda.md
+    fields:
+      - name: baslik
+        label: Başlık
+        type: string
+        required: true
+      - name: giris_metni
+        label: Tek cümlelik giriş
+        type: text
+      - name: portre
+        label: Portre fotoğrafı
+        type: image
+        options:
+          media: gorseller
+      - name: body
+        label: Metin
+        type: rich-text
+        options:
+          media: gorseller

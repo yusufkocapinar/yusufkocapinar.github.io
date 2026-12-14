@@ -1,0 +1,15 @@
+---
+import Base from '../../layouts/Base.astro';
+import SayfaBasi from '../../components/SayfaBasi.astro';
+import AkisListesi from '../../components/AkisListesi.astro';
+import HalFiltresi from '../../components/HalFiltresi.astro';
+import { akis } from '../../lib/site';
+const girdiler = (await akis()).filter((e) => e.data.tur === 'yazi');
+---
+<Base title="Yazılar" aktif="yazilar">
+<SayfaBasi ust="Kalem" baslik="Yazdığım" vurgu="her şey" aciklama="Denemeler, mektuplar, aklıma takılanlar. Belli bir konusu yok." />
+<section class="pg-body">
+<HalFiltresi />
+<AkisListesi girdiler={girdiler} />
+</section>
+</Base>

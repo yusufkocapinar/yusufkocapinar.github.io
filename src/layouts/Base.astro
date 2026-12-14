@@ -1,0 +1,68 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+  aktif?: 'giris' | 'yazilar' | 'kitaplik' | 'belgeler' | 'hakkimda' | null;
+}
+const {
+  title,
+  description = 'Yusuf Kocapınar: medya, biyomühendislik, okuduklarım ve yazdıklarım.',
+  aktif = null,
+} = Astro.props;
+const tamBaslik = title ? `${title} · Yusuf Kocapınar` : 'Yusuf Kocapınar';
+
+const menu = [
+  { anahtar: 'giris', ad: 'Giriş', url: '/' },
+  { anahtar: 'yazilar', ad: 'Yazılar', url: '/yazilar/' },
+  { anahtar: 'kitaplik', ad: 'Kitaplık', url: '/kitaplik/' },
+  { anahtar: 'belgeler', ad: 'Belgeler', url: '/belgeler/' },
+  { anahtar: 'hakkimda', ad: 'Hakkımda', url: '/hakkimda/' },
+];
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{tamBaslik}</title>
+<meta name="description" content={description}>
+<link rel="canonical" href={canonical}>
+<meta property="og:title" content={tamBaslik}>
+<meta property="og:description" content={description}>
+<meta property="og:locale" content="tr_TR">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,300;1,9..144,400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="wrap">
+<div class="grain"></div>
+
+<header class="r-head" style="position:relative;display:flex;justify-content:space-between;align-items:center;padding:38px 120px;border-bottom:1px solid rgba(34,30,25,.12)">
+<a href="/" class="f brand" style="font-size:22px;letter-spacing:-0.01em">Yusuf <span class="it" style="color:#A4472C">Kocapınar</span></a>
+<nav class="r-nav" style="display:flex;gap:44px;font-size:12px;letter-spacing:.2em;text-transform:uppercase">
+{menu.map((m) => (
+  <a href={m.url} style={m.anahtar === aktif ? 'color:#A4472C' : undefined} aria-current={m.anahtar === aktif ? 'page' : undefined}>{m.ad}</a>
+))}
+</nav>
+</header>
+
+<main>
+<slot />
+</main>
+
+<footer class="r-foot" style="position:relative;background:#211D18;color:#EDE6D8;padding:110px 120px 56px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:20px">
+<span class="cap" style="color:#A99D8B">Kapı açık</span>
+<h2 class="f" style="margin:0;font-size:64px;font-weight:300;letter-spacing:-0.03em">Merhaba demek <span class="it" style="color:#D98B6A">istersen</span></h2>
+<p class="f" style="margin:0;font-size:20px;font-weight:300;line-height:1.5;color:#BFB4A3;max-width:560px">Bir yazıya cevap, bir kitap önerisi ya da sadece selam. Hepsine sevinirim.</p>
+<p class="f it" style="margin:8px 0 0;font-size:22px;color:#EDE6D8;border-bottom:1px solid #D98B6A;padding-bottom:4px">merhaba@yusufkocapinar.com</p>
+<div style="width:100%;display:flex;justify-content:space-between;margin-top:90px;padding-top:26px;border-top:1px solid rgba(237,230,216,.14);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#8F8473">
+<span>© 2026 Yusuf Kocapınar</span><span style="display:flex;gap:30px"><span>Instagram</span><span>X</span><span>LinkedIn</span><span>GitHub</span></span>
+</div>
+</footer>
+</div>
+</body>
+</html>
