@@ -1,0 +1,32 @@
+/* Sitenin bütün renkleri burada. Paleti değiştirmek için yalnızca bu dosya düzenlenir.
+   Palet: "Gömlek mavisi". Dört oda aynı mavinin soluktan laciverte dört tonu. */
+:root{
+ --kagit:#F4F1ED;
+ --murekkep:#211F1B;
+ --metin:#48453E;
+ --soluk:#615D56;
+ --silik:#6F6B64;
+ --imza:#384C62;
+ --imza-acik:#ACC1D3;
+ --gece:#151B23;
+ --gece-yazi:#E7E4DF;
+ --gece-soluk:#AEAAA3;
+ --oda1:#DFE5EA;
+ --oda1-yazi:#0B2230;
+ --oda1-ara:#365469;
+ --oda2:#C8D3DC;
+ --oda2-yazi:#0D2131;
+ --oda2-ara:#38536A;
+ --oda3:#98AABB;
+ --oda3-yazi:#0F2131;
+ --oda3-ara:#1D354B;
+ --oda4:#2E3F52;
+ --oda4-yazi:#E6ECF3;
+ --oda4-ara:#B7C6D8;
+ --kitap1:#EBE7DF;
+ --kitap2:#7F97AE;
+ --kitap3:#D7D0C4;
+ --kitap4:#687D91;
+ --kitap5:#C3B5A3;
+ --kitap6:#192029;
+}
