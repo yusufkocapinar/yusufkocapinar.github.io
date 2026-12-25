@@ -1,15 +1,11 @@
 ---
 baslik: Bu aralar
-guncelleme: 2026-12-01
+guncelleme: 2026-12-25
 maddeler:
+  - etiket: Okulda
+    metin: Biyomühendislik ikinci sınıftayım.
   - etiket: İşte
-    metin: Yeni bir belgesel dizisinin kurgusundayım.
-  - etiket: Okuyorum
-    metin: "*Tutunamayanlar*'ı ikinci kez okuyorum."
-  - etiket: Öğreniyorum
-    metin: Python ile küçük biyoinformatik denemeleri yapıyorum.
-  - etiket: Dosyalar
-    metin: Tez, sunumlar ve notlar [Belgeler](/belgeler/)'de duruyor.
+    metin: Okuldışı'nda yarı zamanlı editörüm, bir yandan da ekran yüzüyüm.
 ---
 
-Bu sayfa, hayatımın şu anki hâlini anlatan kısa bir not. Derek Sivers'ın "now page" fikrinden esinlendim; ara ara güncelliyorum.
+Bu sayfa, hayatımın şu anki hâlini anlatan kısa bir not. Ara ara güncelliyorum.

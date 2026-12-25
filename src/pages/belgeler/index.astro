@@ -5,7 +5,7 @@ import { belgeler, dosyaTuru, HAL_ADLARI } from '../../lib/site';
 const liste = await belgeler();
 ---
 <Base title="Belgeler" aktif="belgeler">
-<SayfaBasi ust="Arşiv" baslik="Arşivdeki" vurgu="belgeler" aciklama="Tez, sunumlar, notlar. PDF ve Word dosyalarını buradan indirebilirsin." />
+<SayfaBasi ust="Arşiv" baslik="Arşivdeki" vurgu="belgeler" aciklama="Paylaşmak istediğim dosyalar. PDF ve Word olarak buradan indirebilirsin." />
 <section class="pg-body">
 {liste.length === 0 && <p class="empty">Henüz belge yok.</p>}
 {liste.map((b) => (

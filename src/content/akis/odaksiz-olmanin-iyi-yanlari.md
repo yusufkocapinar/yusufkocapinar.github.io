@@ -1,4 +1,5 @@
 ---
+taslak: true
 baslik: Odaksız olmanın iyi yanları
 tarih: 2026-12-08
 tur: yazi

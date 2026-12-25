@@ -1,4 +1,5 @@
 ---
+taslak: true
 baslik: Gen
 yazar: Siddhartha Mukherjee
 durum: bitti

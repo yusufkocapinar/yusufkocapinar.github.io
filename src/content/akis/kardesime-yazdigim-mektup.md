@@ -1,4 +1,5 @@
 ---
+taslak: true
 baslik: Kardeşime yazdığım mektup
 tarih: 2026-11-20
 tur: yazi
