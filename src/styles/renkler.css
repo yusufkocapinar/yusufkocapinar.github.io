@@ -1,0 +1,30 @@
+/* Sitenin bütün renkleri burada. Paleti değiştirmek için yalnızca bu dosya düzenlenir. */
+:root{
+ --imza:#A4472C;
+ --kagit:#F4EFE6;
+ --murekkep:#221E19;
+ --metin:#4A433A;
+ --soluk:#6E6559;
+ --silik:#8B8173;
+ --imza-acik:#D98B6A;
+ --gece:#211D18;
+ --gece-yazi:#EDE6D8;
+ --gece-soluk:#BFB4A3;
+ --oda1:#E8C9B8;
+ --oda2:#CFD3E0;
+ --oda3:#E6D9AE;
+ --oda4:#C9D6C6;
+ --oda1-yazi:#3A1F14;
+ --oda2-yazi:#1D2238;
+ --oda3-yazi:#33290E;
+ --oda4-yazi:#17291A;
+ --oda1-ara:#7A4630;
+ --oda2-ara:#4D5577;
+ --oda3-ara:#7A6628;
+ --oda4-ara:#47634A;
+ --kitap1:#2F4A33;
+ --kitap3:#EDE6D5;
+ --kitap4:#6B7F68;
+ --kitap5:#D8B86A;
+ --kitap6:#2C2A26;
+}

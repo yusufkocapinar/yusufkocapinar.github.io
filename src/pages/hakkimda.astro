@@ -7,7 +7,7 @@ const s = await getEntry('sayfalar', 'hakkimda');
 if (!s) throw new Error('hakkimda.md gerekli');
 const { Content } = await render(s);
 // Panelden yazılan başlıkta *yıldız içi* kısım kiremit italik görünür.
-const baslik = satir(s.data.baslik).replaceAll('class="it"', 'class="it" style="color:#A4472C"');
+const baslik = satir(s.data.baslik).replaceAll('class="it"', 'class="it" style="color:var(--imza)"');
 ---
 <Base title="Hakkında" aktif="hakkimda">
 <section class="about">
@@ -15,7 +15,7 @@ const baslik = satir(s.data.baslik).replaceAll('class="it"', 'class="it" style="
 <div class="r-selam ab-metin" style="display:flex;flex-direction:column;gap:26px">
 <span class="cap">Hakkında</span>
 <h1 class="f r-h1" style="margin:0;font-weight:300;font-size:64px;line-height:1.04;letter-spacing:-0.035em" set:html={baslik}></h1>
-{s.data.giris_metni && <p class="f" style="margin:0;font-size:23px;line-height:1.5;font-weight:300;color:#4A433A">{s.data.giris_metni}</p>}
+{s.data.giris_metni && <p class="f" style="margin:0;font-size:23px;line-height:1.5;font-weight:300;color:var(--metin)">{s.data.giris_metni}</p>}
 <div class="prose"><Content /></div>
 </div>
 </section>

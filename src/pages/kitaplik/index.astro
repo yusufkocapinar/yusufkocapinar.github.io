@@ -16,7 +16,7 @@ const ogeler = await Promise.all(liste.map(async (k) => ({ k, Icerik: (await ren
     <span class="cap">{kisaTarih(k.data.tarih)}</span>
     <div>
       <h2>{k.data.baslik} <span class="yz">· {k.data.yazar}</span></h2>
-      {dolu && <div class="prose" style="font-size:16.5px;color:#6E6559;margin-top:8px"><Icerik /></div>}
+      {dolu && <div class="prose" style="font-size:16.5px;color:var(--soluk);margin-top:8px"><Icerik /></div>}
     </div>
     <span class="tags"><span class:list={['tag', { on: k.data.durum === 'okuyorum' }]}>{k.data.durum}</span></span>
   </div>
