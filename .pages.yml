@@ -217,13 +217,14 @@ content:
           media: gorseller
 
   - name: hakkimda
-    label: Hakkımda
+    label: Hakkında
     type: file
     path: src/content/sayfalar/hakkimda.md
     fields:
       - name: baslik
         label: Başlık
         type: string
+        description: "*Yıldız içine* yazdığın kısım kiremit italik görünür."
         required: true
       - name: giris_metni
         label: Tek cümlelik giriş

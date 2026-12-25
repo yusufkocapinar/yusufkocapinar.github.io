@@ -1,5 +1,5 @@
 ---
-baslik: Hakkında
+baslik: "Ben, *Yusuf.*"
 giris_metni: Kendimi tek cümleyle anlatmakta zorlanıyorum. Bu siteyi biraz da o yüzden açtım.
 portre: /medya/portre-hakkimda.jpg
 ---
