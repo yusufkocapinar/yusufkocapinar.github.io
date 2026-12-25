@@ -1,7 +1,7 @@
 ---
 baslik: Hakkımda
 giris_metni: Medyacı, biyomühendis, okur, yazar. Bir de abi.
-portre: ""
+portre: /medya/portre-hakkimda.jpg
 ---
 
 *Bu metin yer tutucudur; yakında kendi cümlelerimle değişecek.*

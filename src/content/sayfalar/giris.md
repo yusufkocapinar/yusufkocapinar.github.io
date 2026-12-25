@@ -8,5 +8,5 @@ roller:
   - Okur
   - Yazar
   - Abi
-portre: ""
+portre: /medya/portre-giris.jpg
 ---
