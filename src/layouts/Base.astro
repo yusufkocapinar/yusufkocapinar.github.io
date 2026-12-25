@@ -36,6 +36,9 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,300;1,9..144,400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<script is:inline>
+if (matchMedia('(prefers-reduced-motion: no-preference)').matches && 'IntersectionObserver' in window) document.documentElement.classList.add('hrk');
+</script>
 </head>
 <body>
 <div class="wrap">
@@ -64,5 +67,14 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
 </div>
 </footer>
 </div>
+<script is:inline>
+if (document.documentElement.classList.contains('hrk')) {
+  document.querySelectorAll('.art svg :is(path,rect,circle)').forEach((s) => s.setAttribute('pathLength', '1'));
+  const goz = new IntersectionObserver((girdiler) => girdiler.forEach((g) => {
+    if (g.isIntersecting) { g.target.classList.add('acik'); goz.unobserve(g.target); }
+  }), { threshold: 0.15 });
+  document.querySelectorAll('.card, .r-now > div, .r-foot h2').forEach((o) => { o.classList.add('gor'); goz.observe(o); });
+}
+</script>
 </body>
 </html>
