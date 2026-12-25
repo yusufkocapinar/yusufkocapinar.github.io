@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import '../styles/telefon.css';
 
 interface Props {
   title?: string;
@@ -51,6 +52,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && 'Intersecti
   <a href={m.url} style={m.anahtar === aktif ? 'color:#A4472C' : undefined} aria-current={m.anahtar === aktif ? 'page' : undefined}>{m.ad}</a>
 ))}
 </nav>
+<a class="menu-git yalniz-telefon" href="#menu">Menü</a>
 </header>
 
 <main>
@@ -62,6 +64,9 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && 'Intersecti
 <h2 class="f" style="margin:0;font-size:64px;font-weight:300;letter-spacing:-0.03em">Merhaba demek <span class="it" style="color:#D98B6A">istersen</span></h2>
 <p class="f" style="margin:0;font-size:20px;font-weight:300;line-height:1.5;color:#BFB4A3;max-width:560px">Bir yazıya cevap, bir kitap önerisi ya da sadece selam. Hepsine sevinirim.</p>
 <p class="f it" style="margin:8px 0 0;font-size:22px;color:#EDE6D8;border-bottom:1px solid #D98B6A;padding-bottom:4px"><a href="mailto:yusufkocapinar92@gmail.com">yusufkocapinar92@gmail.com</a></p>
+<nav class="menu yalniz-telefon" id="menu" aria-label="Menü">
+{menu.map((m) => <a href={m.url} aria-current={m.anahtar === aktif ? 'page' : undefined}>{m.ad}</a>)}
+</nav>
 <div style="width:100%;display:flex;justify-content:space-between;margin-top:90px;padding-top:26px;border-top:1px solid rgba(237,230,216,.14);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#8F8473">
 <span>© 2026 Yusuf Kocapınar</span><span style="display:flex;gap:30px"><a href="https://www.instagram.com/kpyusufi/">Instagram</a><a href="https://www.linkedin.com/in/yusufkocapinar/" lang="en">LinkedIn</a></span>
 </div>
@@ -74,6 +79,7 @@ if (document.documentElement.classList.contains('hrk')) {
     if (g.isIntersecting) { g.target.classList.add('acik'); goz.unobserve(g.target); }
   }), { threshold: 0.15 });
   document.querySelectorAll('.card, .r-now > div, .r-foot h2').forEach((o) => { o.classList.add('gor'); goz.observe(o); });
+  document.querySelectorAll('.art').forEach((o) => goz.observe(o));
 }
 </script>
 </body>

@@ -43,6 +43,20 @@ if (sonYazi) {
   const ham = (sonYazi.data.ozet ?? sonYazi.body ?? '').replace(/[#>*_`\[\]]/g, '').replace(/\s+/g, ' ').trim();
   sonYaziMetni = ham.length > 120 ? ham.slice(0, 120).replace(/\s+\S*$/, '') + '…' : ham;
 }
+// Telefonda çizimler ekranın iki kenarından taşan şeritlerdir.
+const sarmal = (() => {
+  let a = '', b = '', basamak = '';
+  const dugum: number[] = [];
+  for (let i = 0; i <= 100; i++) {
+    const x = i * 5.2, s = Math.sin((i / 20) * Math.PI) * 52;
+    a += `${i ? 'L' : 'M'}${x.toFixed(1)} ${(65 - s).toFixed(1)}`;
+    b += `${i ? 'L' : 'M'}${x.toFixed(1)} ${(65 + s).toFixed(1)}`;
+    if (i % 4 === 2) basamak += `M${x.toFixed(1)} ${(65 - s).toFixed(1)}V${(65 + s).toFixed(1)}`;
+    if (i && i % 20 === 0) dugum.push(x);
+  }
+  return { a, b, basamak, dugum };
+})();
+const delikler = Array.from({ length: 21 }, (_, i) => 8 + i * 25);
 const roller = giris.data.roller ?? [];
 ---
 <Base aktif="giris">
@@ -72,11 +86,16 @@ const roller = giris.data.roller ?? [];
 <span class="cap" style="color:#7A4630">İş</span>
 <h3>Medya</h3>
 <p>Editörlük ve ekran yüzlüğü yapıyorum.</p>
-<div class="art"><svg width="380" height="170" viewBox="0 0 380 170" fill="none" stroke="#3A1F14" stroke-width="1.2" opacity=".75">
+<div class="art"><svg class="yalniz-genis" width="380" height="170" viewBox="0 0 380 170" fill="none" stroke="#3A1F14" stroke-width="1.2" opacity=".75">
 <rect x="8" y="30" width="364" height="110" rx="2"></rect><g stroke-width="1">
 <rect x="20" y="40" width="10" height="8"></rect><rect x="20" y="122" width="10" height="8"></rect><rect x="350" y="40" width="10" height="8"></rect><rect x="350" y="122" width="10" height="8"></rect></g>
 <rect x="44" y="44" width="92" height="82" fill="#3A1F14" fill-opacity=".08"></rect><rect x="144" y="44" width="92" height="82" fill="#3A1F14" fill-opacity=".16"></rect><rect x="244" y="44" width="92" height="82" fill="#3A1F14" fill-opacity=".08"></rect>
 <circle cx="190" cy="78" r="16"></circle><path d="M144 112c30-14 60-14 92 0"></path><path d="M60 110l20-22 18 16 16-12 22 18"></path><path d="M262 66h56M262 78h40M262 90h48"></path>
+</svg><svg class="serit yalniz-telefon" viewBox="0 0 520 130" fill="none" stroke="#5A2E1C" stroke-width="1.2" aria-hidden="true">
+<path d="M0 6h520M0 124h520"></path>
+{delikler.map((x) => <Fragment><rect x={x} y="13" width="11" height="8" rx="1"></rect><rect x={x} y="109" width="11" height="8" rx="1"></rect></Fragment>)}
+{[[10, .05], [136, .1], [262, .18], [388, .08]].map(([x, o]) => <rect x={x} y="28" width="118" height="74" fill="#5A2E1C" fill-opacity={o}></rect>)}
+<path d="M20 92l24-30 20 20 18-14 34 26"></path><path d="M160 88V56l14-9 14 9 14-9 26 16v25z"></path><circle cx="321" cy="60" r="14"></circle><path d="M290 102c6-28 56-28 62 0"></path><path d="M406 48h76M406 62h58M406 76h68"></path>
 </svg></div>
 {medya.map((s) => <a class="li" href={s.url}><span>{s.baslik}</span><span>{s.sag}</span></a>)}
 <a class="lnk" href="/isler/">İşlere bak <i></i></a>
@@ -87,11 +106,14 @@ const roller = giris.data.roller ?? [];
 <span class="cap" style="color:#4D5577">Okul</span>
 <h3>Biyomühendislik</h3>
 <p>Okuduğum bölüm. Şu an ikinci sınıftayım.</p>
-<div class="art"><svg width="380" height="170" viewBox="0 0 380 170" fill="none" stroke="#1D2238" stroke-width="1.2" opacity=".75">
+<div class="art"><svg class="yalniz-genis" width="380" height="170" viewBox="0 0 380 170" fill="none" stroke="#1D2238" stroke-width="1.2" opacity=".75">
 <path d="M10 85 C 40 25, 70 25, 100 85 S 160 145, 190 85 S 250 25, 280 85 S 340 145, 370 85"></path>
 <path d="M10 85 C 40 145, 70 145, 100 85 S 160 25, 190 85 S 250 145, 280 85 S 340 25, 370 85"></path>
 <g stroke-width=".8" opacity=".7"><path d="M28 55v60M46 44v82M64 44v82M82 55v60M118 55v60M136 44v82M154 44v82M172 55v60M208 55v60M226 44v82M244 44v82M262 55v60M298 55v60M316 44v82M334 44v82M352 55v60"></path></g>
 <circle cx="100" cy="85" r="3" fill="#1D2238"></circle><circle cx="190" cy="85" r="3" fill="#1D2238"></circle><circle cx="280" cy="85" r="3" fill="#1D2238"></circle>
+</svg><svg class="serit sarmal yalniz-telefon" viewBox="0 0 520 130" fill="none" stroke="#2B3357" stroke-width="1.2" aria-hidden="true">
+<path d={sarmal.a}></path><path d={sarmal.b}></path><path d={sarmal.basamak} stroke-width=".8" opacity=".7"></path>
+{sarmal.dugum.map((x) => <circle cx={x} cy="65" r="3" fill="#2B3357"></circle>)}
 </svg></div>
 {biyo.map((s) => <a class="li" href={s.url}><span>{s.baslik}</span><span>{s.sag}</span></a>)}
 <a class="lnk" href="/notlar/">Notlara bak <i></i></a>
@@ -102,7 +124,7 @@ const roller = giris.data.roller ?? [];
 <span class="cap" style="color:#7A6628">Kalem</span>
 <h3>Yazdıklarım</h3>
 <p>Denemeler, kısa notlar, aklıma takılanlar. Belli bir konusu yok.</p>
-<div class="art"><div class="kagit" style="position:relative;width:360px;height:170px">
+<div class="art"><div class:list={['kagit', { bos: !sonYazi }]} style="position:relative;width:360px;height:170px">
 <div style="position:absolute;left:30px;top:14px;width:300px;height:156px;background:#F7F1E1;transform:rotate(-3deg);box-shadow:0 1px 0 rgba(0,0,0,.05)"></div>
 <div style="position:absolute;left:30px;top:8px;width:300px;height:162px;background:#FBF8EF;padding:22px 26px;box-sizing:border-box;box-shadow:0 12px 30px rgba(51,41,14,.12)">
 {sonYazi && (
