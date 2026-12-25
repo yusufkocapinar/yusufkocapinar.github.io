@@ -2,16 +2,19 @@
 import { getEntry, render } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Portre from '../components/Portre.astro';
+import { satir } from '../lib/satir';
 const s = await getEntry('sayfalar', 'hakkimda');
 if (!s) throw new Error('hakkimda.md gerekli');
 const { Content } = await render(s);
+// Panelden yazılan başlıkta *yıldız içi* kısım kiremit italik görünür.
+const baslik = satir(s.data.baslik).replaceAll('class="it"', 'class="it" style="color:#A4472C"');
 ---
-<Base title="Hakkımda" aktif="hakkimda">
+<Base title="Hakkında" aktif="hakkimda">
 <section class="about">
 <Portre portre={s.data.portre} />
 <div style="display:flex;flex-direction:column;gap:26px">
-<span class="cap">Hakkımda</span>
-<h1 class="f" style="margin:0;font-weight:300;font-size:64px;line-height:1.04;letter-spacing:-0.035em">Kısaca <span class="it" style="color:#A4472C">ben</span></h1>
+<span class="cap">Hakkında</span>
+<h1 class="f" style="margin:0;font-weight:300;font-size:64px;line-height:1.04;letter-spacing:-0.035em" set:html={baslik}></h1>
 {s.data.giris_metni && <p class="f" style="margin:0;font-size:23px;line-height:1.5;font-weight:300;color:#4A433A">{s.data.giris_metni}</p>}
 <div class="prose"><Content /></div>
 </div>
