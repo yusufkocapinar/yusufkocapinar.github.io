@@ -6,7 +6,7 @@ import { satir } from '../lib/satir';
 const s = await getEntry('sayfalar', 'hakkimda');
 if (!s) throw new Error('hakkimda.md gerekli');
 const { Content } = await render(s);
-// Panelden yazılan başlıkta *yıldız içi* kısım kiremit italik görünür.
+// Panelden yazılan başlıkta *yıldız içi* kısım vurgu renginde italik görünür.
 const baslik = satir(s.data.baslik).replaceAll('class="it"', 'class="it" style="color:var(--imza)"');
 ---
 <Base title="Hakkında" aktif="hakkimda">

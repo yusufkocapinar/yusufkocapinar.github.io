@@ -43,7 +43,7 @@
  .card h3{font-weight:300;font-size:min(12.4vw,72px);letter-spacing:-.03em;margin:12px 0 0}
  .card p{font-size:17px;max-width:28ch;margin-top:14px;opacity:.9}
  .card .lnk{order:1;margin-top:6px}
- .card .li{order:2;align-self:stretch;max-width:420px;width:100%;margin:4px auto 0;border-bottom:1px solid rgba(34,30,25,.14);align-items:center;text-align:left}
+ .card .li{order:2;align-self:stretch;max-width:420px;width:100%;margin:4px auto 0;border-bottom:1px solid color-mix(in srgb,currentColor 18%,transparent);align-items:center;text-align:left}
  .card .li~.li{display:none}
  .card .art{order:3;flex:1;align-self:stretch;align-items:flex-end;margin:0 -26px;padding:18px 0 0;overflow:hidden}
  .art .serit{width:128vw;max-width:none;flex:none;height:auto}

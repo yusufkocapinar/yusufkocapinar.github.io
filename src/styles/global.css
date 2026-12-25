@@ -14,7 +14,7 @@ body{margin:0;background:var(--kagit)}
 .card h3{margin:14px 0 10px;font-family:'Fraunces',serif;font-weight:400;font-size:44px;letter-spacing:-0.02em;line-height:1.05}
 .card p{margin:0;font-size:15.5px;line-height:1.65;max-width:380px;opacity:.82}
 .art{flex:1;display:flex;align-items:center;justify-content:center;padding:28px 0}
-.li{display:flex;justify-content:space-between;gap:16px;padding:13px 0;border-top:1px solid currentColor;border-color:rgba(34,30,25,.14);font-size:14.5px}
+.li{display:flex;justify-content:space-between;gap:16px;padding:13px 0;border-top:1px solid color-mix(in srgb,currentColor 18%,transparent);font-size:14.5px}
 .li span:first-child{font-family:'Fraunces',serif;font-size:17px}
 .li span:last-child{opacity:.6;white-space:nowrap;font-size:13px}
 .lnk{margin-top:18px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;display:flex;align-items:center;gap:12px}
@@ -100,7 +100,7 @@ p{text-wrap:pretty}
  @view-transition{navigation:auto}
  ::view-transition-old(root),::view-transition-new(root){animation-duration:.25s}
 
- /* Portre alttan açılır, kiremit çizgi arkasından kayarak yerine oturur. */
+ /* Portre alttan açılır, ince çizgi arkasından kayarak yerine oturur. */
  .hrk .portre-foto{animation:perde .9s cubic-bezier(.2,.7,.2,1) both}
  .hrk .portre-cizgi{animation:kay .8s .45s cubic-bezier(.2,.7,.2,1) both}
  .hrk .portre-not{animation:belir .6s .9s both}
