@@ -1,10 +1,10 @@
 ---
 baslik: "Ben, *Yusuf.*"
 giris_metni: Kendimi tek cümleyle anlatmakta zorlanıyorum. Bu siteyi biraz da o yüzden açtım.
-portre: /medya/portre-hakkimda.jpg
+portre: /medya/portre-hakkimda-2.jpg
 ---
 
-Biyomühendislik ikinci sınıftayım. Okuldan çıkınca Okuldışı'na gidiyorum; kelime oyunu gibi ama çalıştığım yerin adı gerçekten bu. Orada editörlük yapıyorum, aynı zamanda ekran yüzüyüm. Kalan zamanda okuyorum, bazen de yazıyorum.
+Biyomühendislik ikinci sınıftayım. Okulun yanında Okuldışı'nda yarı zamanlı editörlük ve ekran yüzlüğü yapıyorum. Kalan zamanda okuyorum, bazen de yazıyorum.
 
 Bütün bunlar hep ayrı yerlerde duruyordu. Burada yan yana dursunlar istedim.
 
