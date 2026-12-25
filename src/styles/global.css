@@ -94,6 +94,8 @@ a.tag:hover,.tag.on{color:#A4472C;border-color:#A4472C}
 .prose th,.prose td{text-align:left;padding:10px 12px;border-top:1px solid rgba(34,30,25,.14)}
 .about{display:grid;grid-template-columns:1fr 1.6fr;gap:96px;padding:100px 120px 130px;position:relative}
 .about .r-portrait{justify-self:start}
+.about .prose h2{font-size:40px;font-weight:300;line-height:1.1;letter-spacing:-.03em;margin:52px 0 22px}
+.about .prose h2 em{color:#A4472C}
 @media (max-width:1100px){
  .pg-head,.pg-body,.about{padding-left:40px;padding-right:40px}
 }
