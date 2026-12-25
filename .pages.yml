@@ -182,7 +182,7 @@ content:
       - name: portre
         label: Portre fotoğrafı
         type: image
-        description: Boş bırakılırsa yer tutucu siluet görünür. Fotoğraf siyah-beyaz gösterilir.
+        description: Boş bırakılırsa yer tutucu siluet görünür.
         options:
           media: gorseller
 
