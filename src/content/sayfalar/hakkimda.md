@@ -4,10 +4,10 @@ giris_metni: Kendimi tek cümleyle anlatmakta zorlanıyorum. Bu siteyi biraz da 
 portre: /medya/portre-hakkimda-2.jpg
 ---
 
-Biyomühendislik ikinci sınıftayım. Okulun yanında Okuldışı'nda yarı zamanlı editörlük ve ekran yüzlüğü yapıyorum. Kalan zamanda okuyorum, bazen de yazıyorum.
+Biyomühendislik ikinci sınıftayım. Okulun yanında Okuldışı'nda yarı zamanlı editörlük ve ekran yüzlüğü yapıyorum.
 
-Bütün bunlar hep ayrı yerlerde duruyordu. Burada yan yana dursunlar istedim.
+Boş durmayı pek beceremiyorum, elimde hep uğraştığım bir şey oluyor. Hepsi ilk seferde tutmuyor. Bu siteyi de birkaç kez kurmaya çalıştım, olmadı, baştan başladım.
 
-Düzenli yazma sözü veremem. Kafama estikçe bir şeyler eklerim: bazen uzun bir yazı, bazen iki satırlık bir not, bazen de bir dosya.
+Yaptıklarım ayrı ayrı yerlerde kalmasın, burada yan yana dursun istedim. Düzenli yazma sözü veremem ama kafama estikçe eklerim: bir yazı, iki satırlık bir not, bazen de bir dosya.
 
 Beni tanıyan biri buraya bakıp "evet, bu Yusuf" derse site işini yapmış demektir. Tanımıyorsan da hoş geldin.
