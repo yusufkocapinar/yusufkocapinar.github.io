@@ -1,15 +1,13 @@
 ---
 baslik: Hakkımda
-giris_metni: Medyacı, biyomühendis, okur, yazar. Bir de abi.
+giris_metni: Biyomühendislik öğrencisi, editör, ekran yüzü.
 portre: /medya/portre-hakkimda.jpg
 ---
 
-*Bu metin yer tutucudur; yakında kendi cümlelerimle değişecek.*
+İstanbul'da yaşıyorum. Günlerim biyomühendislik dersleriyle Okuldışı arasında geçiyor.
 
-İstanbul'da yaşıyorum. Gündüzleri medyada çalışıyorum: haber, kurgu, sosyal medya. Ekranın arkasında olup bitenlerle uğraşmayı seviyorum.
+Okulda ikinci sınıftayım. Okuldışı'nda yarı zamanlı çalışıyorum; editörlük yapıyorum, bir yandan da kameranın karşısına geçiyorum.
 
-Biyomühendislik okudum. Sistem biyolojisi ve biyoinformatik hâlâ ilgimi çekiyor; boş vakitlerimde küçük denemeler yapıyorum.
+İleride hangi alandan devam edeceğimi henüz bilmiyorum. Şimdilik ikisini birlikte sürdürüyorum.
 
-Hafızım. Kur'an'ı ezberlemiş olmak, bir metinle uzun süre yaşamanın ne demek olduğunu bana erken öğretti.
-
-Kendime çoğu zaman "odaksız" diyorum. Bu site o dağınıklığı saklamak için değil, bir arada göstermek için var.
+Boş kaldığımda okuyorum, bazen de yazıyorum. Bu site onların durduğu yer.

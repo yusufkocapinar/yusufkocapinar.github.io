@@ -33,6 +33,8 @@ const biyo = halListesi('biyomuhendislik');
 const yazilar = tumAkis.filter((e) => e.data.tur === 'yazi');
 const kalem = yazilar.slice(0, 2).map(akisSatiri);
 const raf = tumKitaplar.slice(0, 2);
+// Raftaki kitap sırtları: gerçek kitap adları; kitap yoksa sırtlar boş kalır.
+const sirtlar = tumKitaplar.slice(0, 5).map((k) => k.data.baslik);
 
 // Kalem kartındaki kâğıt: en son yazının başlığı ve ilk cümleleri.
 const sonYazi = yazilar[0];
@@ -68,7 +70,7 @@ const roller = giris.data.roller ?? [];
 <span class="big">01</span>
 <span class="cap" style="color:#7A4630">İş</span>
 <h3>Medya</h3>
-<p>Haber, kurgu, sosyal medya. Ekranın arkasında olup bitenler.</p>
+<p>Okuldışı'nda editörlük ve ekran yüzlüğü yapıyorum.</p>
 <div class="art"><svg width="380" height="170" viewBox="0 0 380 170" fill="none" stroke="#3A1F14" stroke-width="1.2" opacity=".75">
 <rect x="8" y="30" width="364" height="110" rx="2"></rect><g stroke-width="1">
 <rect x="20" y="40" width="10" height="8"></rect><rect x="20" y="122" width="10" height="8"></rect><rect x="350" y="40" width="10" height="8"></rect><rect x="350" y="122" width="10" height="8"></rect></g>
@@ -83,7 +85,7 @@ const roller = giris.data.roller ?? [];
 <span class="big">02</span>
 <span class="cap" style="color:#4D5577">Okul</span>
 <h3>Biyomühendislik</h3>
-<p>Okuduğum alan. Sistem biyolojisine ve biyoinformatiğe hâlâ meraklıyım.</p>
+<p>Okuduğum bölüm. Şu an ikinci sınıftayım.</p>
 <div class="art"><svg width="380" height="170" viewBox="0 0 380 170" fill="none" stroke="#1D2238" stroke-width="1.2" opacity=".75">
 <path d="M10 85 C 40 25, 70 25, 100 85 S 160 145, 190 85 S 250 25, 280 85 S 340 145, 370 85"></path>
 <path d="M10 85 C 40 145, 70 145, 100 85 S 160 25, 190 85 S 250 145, 280 85 S 340 25, 370 85"></path>
@@ -119,11 +121,11 @@ const roller = giris.data.roller ?? [];
 <h3>Okuduklarım</h3>
 <p>Kitaplığım. Okuduklarım, yarım bıraktıklarım ve altını çizdiklerim.</p>
 <div class="art"><div style="display:flex;align-items:flex-end;gap:5px;height:170px">
-<div style="width:34px;height:150px;background:#2F4A33;color:#E9E2D0;writing-mode:vertical-rl;transform:rotate(180deg);font-family:Fraunces,serif;font-size:13px;display:flex;align-items:center;justify-content:center">Tutunamayanlar</div>
-<div style="width:26px;height:128px;background:#A4472C;color:#F4EFE6;writing-mode:vertical-rl;transform:rotate(180deg);font-family:Fraunces,serif;font-size:12px;display:flex;align-items:center;justify-content:center">Gen</div>
-<div style="width:40px;height:162px;background:#EDE6D5;color:#17291A;writing-mode:vertical-rl;transform:rotate(180deg);font-family:Fraunces,serif;font-style:italic;font-size:13px;display:flex;align-items:center;justify-content:center;border:1px solid rgba(23,41,26,.25)">Sapiens</div>
-<div style="width:30px;height:138px;background:#6B7F68;color:#F4EFE6;writing-mode:vertical-rl;transform:rotate(180deg);font-family:Fraunces,serif;font-size:12px;display:flex;align-items:center;justify-content:center">Kürk Mantolu Madonna</div>
-<div style="width:36px;height:120px;background:#D8B86A;color:#33290E;writing-mode:vertical-rl;transform:rotate(180deg);font-family:Fraunces,serif;font-size:12px;display:flex;align-items:center;justify-content:center">Saatleri Ayarlama</div>
+<div style="width:34px;height:150px;background:#2F4A33;color:#E9E2D0;writing-mode:vertical-rl;transform:rotate(180deg);font-family:Fraunces,serif;font-size:13px;display:flex;align-items:center;justify-content:center;overflow:hidden;white-space:nowrap">{sirtlar[0]}</div>
+<div style="width:26px;height:128px;background:#A4472C;color:#F4EFE6;writing-mode:vertical-rl;transform:rotate(180deg);font-family:Fraunces,serif;font-size:12px;display:flex;align-items:center;justify-content:center;overflow:hidden;white-space:nowrap">{sirtlar[1]}</div>
+<div style="width:40px;height:162px;background:#EDE6D5;color:#17291A;writing-mode:vertical-rl;transform:rotate(180deg);font-family:Fraunces,serif;font-style:italic;font-size:13px;display:flex;align-items:center;justify-content:center;overflow:hidden;white-space:nowrap;border:1px solid rgba(23,41,26,.25)">{sirtlar[2]}</div>
+<div style="width:30px;height:138px;background:#6B7F68;color:#F4EFE6;writing-mode:vertical-rl;transform:rotate(180deg);font-family:Fraunces,serif;font-size:12px;display:flex;align-items:center;justify-content:center;overflow:hidden;white-space:nowrap">{sirtlar[3]}</div>
+<div style="width:36px;height:120px;background:#D8B86A;color:#33290E;writing-mode:vertical-rl;transform:rotate(180deg);font-family:Fraunces,serif;font-size:12px;display:flex;align-items:center;justify-content:center;overflow:hidden;white-space:nowrap">{sirtlar[4]}</div>
 <div style="width:30px;height:146px;background:#2C2A26;color:#E9E2D0;transform:rotate(7deg);transform-origin:bottom left;margin-left:4px"></div>
 </div></div>
 {raf.map((k) => <a class="li" href="/kitaplik/"><span>{k.data.baslik} · {k.data.yazar}</span><span>{k.data.durum}</span></a>)}

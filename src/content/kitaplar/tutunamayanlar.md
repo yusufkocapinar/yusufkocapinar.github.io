@@ -1,4 +1,5 @@
 ---
+taslak: true
 baslik: Tutunamayanlar
 yazar: Oğuz Atay
 durum: okuyorum

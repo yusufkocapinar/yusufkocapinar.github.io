@@ -1,4 +1,5 @@
 ---
+taslak: true
 baslik: Bir haberin kurguda geçen altı saati
 tarih: 2026-12-03
 tur: is

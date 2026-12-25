@@ -1,4 +1,5 @@
 ---
+taslak: true
 baslik: "Belgesel notları: kıyıdaki köy"
 tarih: 2026-10-15
 tur: is

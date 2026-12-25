@@ -1,4 +1,5 @@
 ---
+taslak: true
 baslik: Sunum notları
 aciklama: Bir konuşma için hazırladığım notlar (yer tutucu Word dosyası).
 tarih: 2015-03-01

@@ -1,4 +1,5 @@
 ---
+taslak: true
 baslik: Kürk Mantolu Madonna
 yazar: Sabahattin Ali
 durum: bitti

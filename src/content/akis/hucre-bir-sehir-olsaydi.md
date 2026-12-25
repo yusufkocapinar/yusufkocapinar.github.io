@@ -1,4 +1,5 @@
 ---
+taslak: true
 baslik: Hücre bir şehir olsaydı
 tarih: 2026-11-12
 tur: not
