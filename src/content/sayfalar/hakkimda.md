@@ -1,13 +1,13 @@
 ---
 baslik: Hakkımda
-giris_metni: Biyomühendislik öğrencisi, editör, ekran yüzü. Bir de abi.
+giris_metni: Biyomühendislik öğrencisi, editör, ekran yüzü.
 portre: /medya/portre-hakkimda.jpg
 ---
 
-İstanbul'da yaşıyorum. Biyomühendislik ikinci sınıf öğrencisiyim.
+İstanbul'da yaşıyorum. Günlerim biyomühendislik dersleriyle Okuldışı arasında geçiyor.
 
-Okulun yanında, yarı zamanlı olarak Okuldışı'nda çalışıyorum. Orada hem editörlük yapıyorum hem de ekran yüzüyüm.
+Okulda ikinci sınıftayım. Okuldışı'nda yarı zamanlı çalışıyorum; editörlük yapıyorum, bir yandan da kameranın karşısına geçiyorum.
 
-Hafızım. Hafızlığımı pandemide, lise eğitimimle birlikte yaptım.
+İleride hangi alandan devam edeceğimi henüz bilmiyorum. Şimdilik ikisini birlikte sürdürüyorum.
 
-Mezun olunca hangi alandan devam edeceğimi henüz bilmiyorum ama kurumsal bir kariyer öngörüyorum. O zamana kadar okuduklarım, yazdıklarım ve yaptıklarım burada birikecek.
+Boş kaldığımda okuyorum, bazen de yazıyorum. Bu site onların durduğu yer.

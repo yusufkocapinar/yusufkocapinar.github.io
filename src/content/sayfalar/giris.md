@@ -7,6 +7,5 @@ roller:
   - Biyomühendislik öğrencisi
   - Okur
   - Yazar
-  - Abi
 portre: /medya/portre-giris.jpg
 ---
