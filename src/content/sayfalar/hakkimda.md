@@ -1,13 +1,13 @@
 ---
-baslik: Hakkımda
-giris_metni: Biyomühendislik öğrencisi, editör, ekran yüzü.
+baslik: Hakkında
+giris_metni: Kendimi tek cümleyle anlatmakta zorlanıyorum. Bu siteyi biraz da o yüzden açtım.
 portre: /medya/portre-hakkimda.jpg
 ---
 
-İstanbul'da yaşıyorum. Günlerim biyomühendislik dersleriyle Okuldışı arasında geçiyor.
+Biyomühendislik ikinci sınıftayım. Okuldan çıkınca Okuldışı'na gidiyorum; kelime oyunu gibi ama çalıştığım yerin adı gerçekten bu. Orada editörlük yapıyorum, arada mikrofonu alıp kameranın karşısına geçiyorum.
 
-Okulda ikinci sınıftayım. Okuldışı'nda yarı zamanlı çalışıyorum; editörlük yapıyorum, bir yandan da kameranın karşısına geçiyorum.
+Bunlar, okuduklarım ve arada yazdıklarım hep ayrı yerlerde duruyordu. Burada yan yana dursunlar istedim.
 
-İleride hangi alandan devam edeceğimi henüz bilmiyorum. Şimdilik ikisini birlikte sürdürüyorum.
+Düzenli yazma sözü veremem. Kafama estikçe bir şeyler eklerim: bazen uzun bir yazı, bazen iki satırlık bir not, bazen de bir dosya.
 
-Boş kaldığımda okuyorum, bazen de yazıyorum. Bu site onların durduğu yer.
+Beni tanıyan biri buraya bakıp "evet, bu Yusuf" derse site işini yapmış demektir. Tanımıyorsan da hoş geldin.
