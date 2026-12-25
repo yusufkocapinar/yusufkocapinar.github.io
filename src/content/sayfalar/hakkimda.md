@@ -1,12 +1,10 @@
 ---
 baslik: Hakkında
-giris_metni: Bu soruya tek cümleyle cevap vermekte zorlanıyorum.
+giris_metni: Kendimi tek cümleyle anlatmakta zorlanıyorum. Bu siteyi biraz da o yüzden açtım.
 portre: /medya/portre-hakkimda.jpg
 ---
 
-Biyomühendislik ikinci sınıftayım. Okuldan çıkınca Okuldışı'na gidiyorum; kelime oyunu gibi ama çalıştığım yerin adı gerçekten bu. Orada editörlük yapıyorum, arada mikrofonu alıp kameranın karşısına geçiyorum. Kalan zamanda okuyorum, bazen de yazıyorum.
-
-## Bu site *neden var*
+Biyomühendislik ikinci sınıftayım. Okuldan çıkınca Okuldışı'na gidiyorum; kelime oyunu gibi ama çalıştığım yerin adı gerçekten bu. Orada editörlük yapıyorum, aynı zamanda ekran yüzüyüm. Kalan zamanda okuyorum, bazen de yazıyorum.
 
 Bütün bunlar hep ayrı yerlerde duruyordu. Burada yan yana dursunlar istedim.
 
