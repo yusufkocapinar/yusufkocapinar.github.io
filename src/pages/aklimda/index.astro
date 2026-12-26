@@ -1,44 +1,15 @@
 ---
-import type { CollectionEntry } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import SayfaBasi from '../../components/SayfaBasi.astro';
-import Iz from '../../components/Iz.astro';
+import IzDuvari from '../../components/IzDuvari.astro';
 import { izler } from '../../lib/site';
 
-type Oge = { iz: CollectionEntry<'izler'>; sira: number };
-type Grup = { cumle: Oge } | { sol: Oge[]; sag: Oge[]; ters: boolean };
-
-// Cümleler sayfayı boydan boya böler; aralarındakiler sırayla iki sütuna dağılır.
-const gruplar: Grup[] = [];
-let ters = false;
-let acik: Extract<Grup, { sol: Oge[] }> | null = null;
-(await izler()).forEach((iz, sira) => {
-  const oge = { iz, sira };
-  if (iz.data.tur === 'cumle') {
-    gruplar.push({ cumle: oge });
-    acik = null;
-    return;
-  }
-  if (!acik) {
-    acik = { sol: [], sag: [], ters };
-    ters = !ters;
-    gruplar.push(acik);
-  }
-  // İlk iz solda başlar; sütunlar eşitse sıradaki geniş olana gider.
-  const { sol, sag } = acik;
-  const solaGitsin = sol.length === sag.length ? sol.length === 0 || !acik.ters : sol.length < sag.length;
-  (solaGitsin ? sol : sag).push(oge);
-});
+const liste = await izler();
 ---
 <Base title="Aklımda kalanlar" description="Bir şarkı, bir yer, bir cümle. Geçip gitmeyen küçük şeyler." aktif="aklimda">
 <SayfaBasi ust="Hatıra" baslik="Aklımda" vurgu="kalanlar" aciklama="Bir şarkı, bir yer, bir cümle. Geçip gitmeyen küçük şeyler. Belli bir sırası yok." />
 <section class="pg-body" style="padding-top:90px">
-{gruplar.length === 0 && <p class="empty">Bu oda şimdilik boş.</p>}
-{gruplar.map((g) => 'cumle' in g ? <Iz {...g.cumle} /> : (
-  <div class:list={['iz-grup', { ters: g.ters, tek: g.sag.length === 0 }]}>
-    <div class="iz-sutun">{g.sol.map((o) => <Iz {...o} />)}</div>
-    {g.sag.length > 0 && <div class="iz-sutun">{g.sag.map((o) => <Iz {...o} />)}</div>}
-  </div>
-))}
+{liste.length === 0 && <p class="empty">Bu oda şimdilik boş.</p>}
+<IzDuvari liste={liste} />
 </section>
 </Base>

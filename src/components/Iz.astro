@@ -4,18 +4,20 @@ import IzCizimi from './IzCizimi.astro';
 import { IZ_ADLARI } from '../lib/izler';
 import { satir } from '../lib/satir';
 import { ayYil } from '../lib/site';
+import { olcu } from '../lib/gorsel.mjs';
 
 interface Props { iz: CollectionEntry<'izler'>; sira: number }
 const { iz, sira } = Astro.props;
 const { baslik, tur, kimden, metin, gorsel, baglanti, tarih, ornek } = iz.data;
 const adres = baglanti && /^https?:\/\//.test(baglanti) ? baglanti : null;
 const GIT: Partial<Record<typeof tur, string>> = { sarki: 'Dinle', yer: 'Haritada gör', film: 'Filme bak' };
+const boyut = await olcu(gorsel);
 const kareli = !!gorsel || (tur !== 'an' && tur !== 'cumle');
 ---
 <article class:list={['iz', `iz-${tur}`]} id={iz.id} style={`--sira:${sira}`}>
 {kareli && tur !== 'cumle' && (
   <div class:list={['iz-kare', { dogal: tur === 'foto' && gorsel }]}>
-  {gorsel ? <img src={gorsel} alt={baslik} loading="lazy"> : <IzCizimi tur={tur} />}
+  {gorsel ? <img src={gorsel} alt={baslik} loading="lazy" {...boyut}> : <IzCizimi tur={tur} />}
   </div>
 )}
 {tur === 'cumle' && <blockquote>{baslik}</blockquote>}

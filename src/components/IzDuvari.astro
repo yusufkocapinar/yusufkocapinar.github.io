@@ -1,0 +1,55 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Iz from './Iz.astro';
+import { olcu } from '../lib/gorsel.mjs';
+
+/** İzleri sırasıyla iki sütuna dizer; cümleler sayfayı boydan boya böler. */
+interface Props { liste: CollectionEntry<'izler'>[] }
+type Oge = { iz: CollectionEntry<'izler'>; sira: number };
+type Grup = { cumle: Oge } | { sol: Oge[]; sag: Oge[]; solBoy: number; sagBoy: number; ters: boolean };
+
+// Kabaca boy hesabı; birim, on iki parçalık sayfanın bir parçası.
+const YAZI = 2.5;
+const SAG_BOSLUK = 1.2;
+const ORAN = { sarki: 0.63, yer: 1.25, foto: 0.75, film: 0.45, esya: 1, an: 0, cumle: 0 };
+const EN_FAZLA: Partial<Record<Oge['iz']['data']['tur'], number>> = { yer: 4.6, esya: 3.6 };
+const oranlar = await Promise.all(Astro.props.liste.map(async ({ data }) => {
+  if (data.tur !== 'foto') return ORAN[data.tur];
+  const { width, height } = await olcu(data.gorsel);
+  return width && height ? height / width : ORAN.foto;
+}));
+
+// Cümleler sayfayı boydan boya böler; aralarındakiler sırayla iki sütuna dağılır.
+const gruplar: Grup[] = [];
+let ters = false;
+let acik: Extract<Grup, { sol: Oge[] }> | null = null;
+Astro.props.liste.forEach((iz, sira) => {
+  const oge = { iz, sira };
+  if (iz.data.tur === 'cumle') {
+    gruplar.push({ cumle: oge });
+    acik = null;
+    return;
+  }
+  if (!acik) {
+    acik = { sol: [], sag: [], solBoy: 0, sagBoy: SAG_BOSLUK, ters };
+    ters = !ters;
+    gruplar.push(acik);
+  }
+  // İlk iz solda başlar; sonrakiler o an daha kısa duran sütuna gider.
+  const [solEn, sagEn] = acik.ters ? [5, 7] : [7, 5];
+  const boy = (en: number) => YAZI + Math.min(en, EN_FAZLA[iz.data.tur] ?? en) * oranlar[sira];
+  if (acik.solBoy <= acik.sagBoy) {
+    acik.sol.push(oge);
+    acik.solBoy += boy(solEn);
+  } else {
+    acik.sag.push(oge);
+    acik.sagBoy += boy(sagEn);
+  }
+});
+---
+{gruplar.map((g) => 'cumle' in g ? <Iz {...g.cumle} /> : (
+  <div class:list={['iz-grup', { ters: g.ters, tek: g.sag.length === 0 }]}>
+    <div class="iz-sutun">{g.sol.map((o) => <Iz {...o} />)}</div>
+    {g.sag.length > 0 && <div class="iz-sutun">{g.sag.map((o) => <Iz {...o} />)}</div>}
+  </div>
+))}

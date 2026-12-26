@@ -36,7 +36,7 @@ content:
       - name: tur
         label: Tür
         type: select
-        description: Hangi sayfada görüneceğini belirler (Yazılar, Notlar ya da İşler).
+        description: Yazı ve Not, Yazılar sayfasında görünür; İş kendi sayfasında.
         default: yazi
         options:
           values:
@@ -63,6 +63,11 @@ content:
         type: image
         options:
           media: gorseller
+      - name: ornek
+        label: Örnek (yer tutucu)
+        type: boolean
+        description: Açıkken yanında "örnek" yazar. Kendi yazdıklarında kapalı kalsın.
+        default: false
       - name: taslak
         label: Taslak (yayında görünmesin)
         type: boolean
@@ -246,36 +251,6 @@ content:
         label: Portre fotoğrafı
         type: image
         description: Boş bırakılırsa yer tutucu siluet görünür.
-        options:
-          media: gorseller
-
-  - name: simdi
-    label: Şimdi (Bu aralar)
-    type: file
-    path: src/content/sayfalar/simdi.md
-    fields:
-      - name: baslik
-        label: Başlık
-        type: string
-        required: true
-      - name: guncelleme
-        label: Son güncelleme
-        type: date
-      - name: maddeler
-        label: Maddeler
-        type: object
-        list: true
-        description: "Metinde *italik* ve [bağlantı](/belgeler/) yazabilirsin."
-        fields:
-          - name: etiket
-            label: Etiket
-            type: string
-          - name: metin
-            label: Metin
-            type: string
-      - name: body
-        label: Alt not
-        type: rich-text
         options:
           media: gorseller
 

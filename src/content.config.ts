@@ -17,6 +17,7 @@ const akis = defineCollection({
     haller: z.array(hal).nullish().transform((v) => v ?? []),
     ozet: z.string().nullish(),
     kapak: z.string().nullish(),
+    ornek: z.boolean().nullish().transform((v) => v ?? false),
     taslak: z.boolean().nullish().transform((v) => v ?? false),
   }),
 });
@@ -61,7 +62,7 @@ const izler = defineCollection({
   }),
 });
 
-/** Tekil sayfalar: Giriş, Şimdi, Hakkımda. */
+/** Tekil sayfalar: Giriş, Hakkında. */
 const sayfalar = defineCollection({
   loader: glob({ base: './src/content/sayfalar', pattern: '**/*.md' }),
   schema: z.object({
@@ -69,10 +70,6 @@ const sayfalar = defineCollection({
     ust_satir: z.string().nullish(),
     giris_metni: z.string().nullish(),
     roller: z.array(z.string()).nullish(),
-    guncelleme: z.coerce.date().nullish(),
-    maddeler: z
-      .array(z.object({ etiket: z.string(), metin: z.string() }))
-      .nullish(),
     portre: z.string().nullish(),
   }),
 });

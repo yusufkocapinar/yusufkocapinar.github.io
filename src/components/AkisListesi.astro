@@ -1,6 +1,6 @@
 ---
 import type { CollectionEntry } from 'astro:content';
-import { kisaTarih, akisUrl, HAL_ADLARI, BOLUM_ADI, TUR_BOLUM } from '../lib/site';
+import { kisaTarih, akisUrl, HAL_ADLARI, TUR_ADI } from '../lib/site';
 
 interface Props { girdiler: CollectionEntry<'akis'>[]; turGoster?: boolean; bos?: string }
 const { girdiler, turGoster = false, bos = 'Henüz bir şey yok. Yakında.' } = Astro.props;
@@ -9,12 +9,12 @@ const { girdiler, turGoster = false, bos = 'Henüz bir şey yok. Yakında.' } = 
 {girdiler.length === 0 && <p class="empty">{bos}</p>}
 {girdiler.map((e) => (
   <a class="ent" href={akisUrl(e)}>
-    <span class="cap">{kisaTarih(e.data.tarih)}{turGoster && ` · ${BOLUM_ADI[TUR_BOLUM[e.data.tur]]}`}</span>
+    <span class="cap">{kisaTarih(e.data.tarih)}{turGoster && ` · ${TUR_ADI[e.data.tur]}`}</span>
     <div>
       <h2>{e.data.baslik}</h2>
       {e.data.ozet && <p>{e.data.ozet}</p>}
     </div>
-    <span class="tags">{e.data.haller.map((h) => <span class="tag">{HAL_ADLARI[h]}</span>)}</span>
+    <span class="tags">{e.data.ornek && <span class="ornek">örnek</span>}{e.data.haller.map((h) => <span class="tag">{HAL_ADLARI[h]}</span>)}</span>
   </a>
 ))}
 </div>

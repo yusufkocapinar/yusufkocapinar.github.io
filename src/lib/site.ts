@@ -1,5 +1,7 @@
 import { getCollection } from 'astro:content';
 
+import { IZ_ADLARI } from './izler';
+
 const AYLAR = ['Oca', 'Şub', 'Mar', 'Nis', 'May', 'Haz', 'Tem', 'Ağu', 'Eyl', 'Eki', 'Kas', 'Ara'];
 const AYLAR_UZUN = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
 
@@ -37,7 +39,7 @@ export async function izler() {
 
 /** Menüdeki sayfalar. İçinde yayınlanmış bir şey olmayan sayfa menüde görünmez. */
 export async function menuListesi() {
-  const yazi = (await akis()).some((e) => e.data.tur === 'yazi');
+  const yazi = (await akis()).some((e) => e.data.tur !== 'is');
   return [
     { anahtar: 'giris', ad: 'Giriş', url: '/', dolu: true },
     { anahtar: 'yazilar', ad: 'Yazılar', url: '/yazilar/', dolu: yazi },
@@ -50,6 +52,19 @@ export async function menuListesi() {
 
 export const akisUrl = (e: { id: string; data: { tur: keyof typeof TUR_BOLUM } }) =>
   `/${TUR_BOLUM[e.data.tur]}/${e.id}/`;
+
+export const TUR_ADI = { yazi: 'Yazı', not: 'Not', is: 'İş' } as const;
+
+/** Siteye en son eklenenler, yeniden eskiye. Örnekler sayılmaz. */
+export async function sonGuncellemeler(adet = 5) {
+  const hepsi = [
+    ...(await izler()).filter((i) => !i.data.ornek).map((i) => ({ baslik: i.data.baslik, tur: IZ_ADLARI[i.data.tur], url: `/aklimda/#${i.id}`, tarih: i.data.tarih })),
+    ...(await akis()).filter((e) => !e.data.ornek).map((e) => ({ baslik: e.data.baslik, tur: TUR_ADI[e.data.tur], url: akisUrl(e), tarih: e.data.tarih })),
+    ...(await kitaplar()).map((k) => ({ baslik: k.data.baslik, tur: 'Kitap', url: `/kitaplik/#${k.id}`, tarih: k.data.tarih })),
+    ...(await belgeler()).map((b) => ({ baslik: b.data.baslik, tur: 'Belge', url: '/belgeler/', tarih: b.data.tarih })),
+  ];
+  return hepsi.sort((a, b) => b.tarih.valueOf() - a.tarih.valueOf()).slice(0, adet);
+}
 
 export const dosyaTuru = (yol: string) => {
   const uz = yol.split('.').pop()?.toLowerCase() ?? '';
