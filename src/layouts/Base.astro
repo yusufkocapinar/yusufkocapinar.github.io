@@ -23,12 +23,10 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
 const BASLAT = `if (matchMedia('(prefers-reduced-motion: no-preference)').matches && 'IntersectionObserver' in window) document.documentElement.classList.add('hrk');
 `;
 const CANLANDIR = `if (document.documentElement.classList.contains('hrk')) {
-  document.querySelectorAll('.art svg :is(path,rect,circle)').forEach((s) => s.setAttribute('pathLength', '1'));
   const goz = new IntersectionObserver((girdiler) => girdiler.forEach((g) => {
     if (g.isIntersecting) { g.target.classList.add('acik'); goz.unobserve(g.target); }
   }), { threshold: 0.15 });
-  document.querySelectorAll('.card, .iz, .r-now > div, .r-foot h2').forEach((o) => { o.classList.add('gor'); goz.observe(o); });
-  document.querySelectorAll('.art').forEach((o) => goz.observe(o));
+  document.querySelectorAll('.iz, .ent, .r-now > div, .r-foot h2').forEach((o) => { o.classList.add('gor'); goz.observe(o); });
 }
 `;
 const ozet = (kod: string) => `'sha256-${createHash('sha256').update(kod).digest('base64')}'`;

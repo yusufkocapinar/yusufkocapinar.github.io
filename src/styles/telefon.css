@@ -1,11 +1,8 @@
-/* Telefon ve küçük tablet: "Odalar" mimarisi.
-   Portre, isim ve ilk cümleler tek ekranda; dört bölüm kemerli birer oda olur ve
-   kaydırdıkça bir sonraki öncekinin üstüne gelir. Masaüstünü etkilemez. */
+/* Telefon ve küçük tablet: portre, isim ve ilk cümleler tek ekranda, bağlantılar sayfanın sonunda. Masaüstünü etkilemez. */
 .yalniz-telefon{display:none!important}
 
 @media (max-width:820px){
  .yalniz-telefon{display:block!important}
- .yalniz-genis,.r-divider{display:none!important}
  .wrap{overflow:clip}
 
  /* Üst satır: isim ve Menü. Bütün bağlantılar sayfanın sonunda. */
@@ -33,24 +30,6 @@
  .lnk{min-height:48px;margin-top:0;font:italic 18px 'Fraunces',serif;letter-spacing:0;text-transform:none}
  .lnk i{width:34px}
 
- /* Odalar */
- .r-cards{display:block!important;padding:0!important}
- .card{--kemer:42vw;position:sticky;top:0;height:calc(92svh + var(--kemer));min-height:calc(560px + var(--kemer))!important;padding:min(15vw,90px) 26px calc(var(--kemer) + 5svh)!important;align-items:center;text-align:center;border-radius:50vw 50vw 0 0/var(--kemer) var(--kemer) 0 0;box-shadow:0 -1px 0 rgba(0,0,0,.08),0 -18px 40px rgba(0,0,0,.05)}
- .card+.card{margin-top:calc(var(--kemer) * -1)}
- .card:last-child{height:92svh;min-height:560px!important;padding-bottom:9svh!important}
- .card .big{position:static;font-size:min(20vw,110px);opacity:.32}
- .card>.cap{display:none}
- .card h3{font-weight:300;font-size:min(12.4vw,72px);letter-spacing:-.03em;margin:12px 0 0}
- .card p{font-size:17px;max-width:28ch;margin-top:14px;opacity:.9}
- .card .lnk{order:1;margin-top:6px}
- .card .li{order:2;align-self:stretch;max-width:420px;width:100%;margin:4px auto 0;border-bottom:1px solid color-mix(in srgb,currentColor 18%,transparent);align-items:center;text-align:left}
- .card .li~.li{display:none}
- .card .art{order:3;flex:1;align-self:stretch;align-items:flex-end;margin:0 -26px;padding:18px 0 0;overflow:hidden}
- .art .serit{width:128vw;max-width:none;flex:none;height:auto}
- .art .sarmal{width:116vw}
- .kagit{width:84vw!important;max-width:440px;margin-bottom:16px}
- .kagit>div{left:0!important;width:100%!important}
- .kagit.bos>:last-child{background:repeating-linear-gradient(#FBF8EF 0 27px,#d9cfb8 27px 28px)!important;transform:rotate(2.5deg)}
 
  /* Bu aralar */
  .r-now{display:block!important;padding:84px 22px 92px!important;border-top:0!important;background:var(--kagit)}
@@ -76,12 +55,6 @@
  .r-foot>div:last-child span{gap:18px!important}
  .r-foot>div:last-child a{padding:14px 0}
 
- /* Bölüm kartlarının kendisi değil, içindeki çizim canlanır. */
- .hrk .card.gor{opacity:1;translate:none;transition:none}
-}
-/* Yan tutulan ya da çok kısa ekranda odalar üst üste binmez, sırayla akar. */
-@media (max-width:820px) and (max-height:540px){
- .card,.card:last-child{position:relative;height:auto;min-height:0!important}
 }
 @media (max-width:820px) and (prefers-reduced-motion:no-preference){
  html{scroll-behavior:smooth}
