@@ -19,10 +19,28 @@ const tamBaslik = title ? `${title} · Yusuf Kocapınar` : 'Yusuf Kocapınar';
 
 const menu = await menuListesi();
 const canonical = new URL(Astro.url.pathname, Astro.site);
-// Sayfadaki iki küçük kod: hareketleri başlatır. Özetleri aşağıdaki güvenlik kuralına yazılır.
-const BASLAT = `if (matchMedia('(prefers-reduced-motion: no-preference)').matches && 'IntersectionObserver' in window) document.documentElement.classList.add('hrk');
+// Sayfadaki iki küçük kod: gece hâli, günün izi ve hareketler. Özetleri aşağıdaki güvenlik kuralına yazılır.
+// Gece hâli ziyaretçinin değil, İstanbul'un saatine bakar. Düğmeyle seçilen, sekme kapanana kadar geçerlidir.
+const BASLAT = `(() => {
+  const kok = document.documentElement;
+  const saat = (new Date().getUTCHours() + 3) % 24;
+  let secim = null;
+  try { secim = sessionStorage.getItem('isik'); } catch {}
+  kok.classList.add('js');
+  kok.classList.toggle('gece', secim ? secim === 'gece' : saat >= 19 || saat < 7);
+})();
+if (matchMedia('(prefers-reduced-motion: no-preference)').matches && 'IntersectionObserver' in window) document.documentElement.classList.add('hrk');
 `;
-const CANLANDIR = `if (document.documentElement.classList.contains('hrk')) {
+const CANLANDIR = `document.querySelector('.isik').addEventListener('click', () => {
+  const gece = document.documentElement.classList.toggle('gece');
+  try { sessionStorage.setItem('isik', gece ? 'gece' : 'gunduz'); } catch {}
+});
+const izler = document.querySelectorAll('.gunun a');
+if (izler.length) {
+  const gun = Math.floor((Date.now() + 3 * 3600e3) / 864e5);
+  izler.forEach((iz, i) => { iz.hidden = i !== gun % izler.length; });
+}
+if (document.documentElement.classList.contains('hrk')) {
   document.querySelectorAll('.art svg :is(path,rect,circle)').forEach((s) => s.setAttribute('pathLength', '1'));
   const goz = new IntersectionObserver((girdiler) => girdiler.forEach((g) => {
     if (g.isIntersecting) { g.target.classList.add('acik'); goz.unobserve(g.target); }
@@ -60,6 +78,13 @@ const guvenlik = [
 <meta property="og:title" content={tamBaslik}>
 <meta property="og:description" content={description}>
 <meta property="og:locale" content="tr_TR">
+<meta property="og:type" content="website">
+<meta property="og:url" content={canonical}>
+<meta property="og:image" content={new URL('/paylasim.jpg', Astro.site)}>
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Yusuf Kocapınar">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,300;1,9..144,400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
@@ -69,7 +94,7 @@ const guvenlik = [
 <div class="wrap">
 <div class="grain"></div>
 
-<header class="r-head" style="position:relative;display:flex;justify-content:space-between;align-items:center;padding:38px 120px;border-bottom:1px solid rgba(34,30,25,.12)">
+<header class="r-head" style="position:relative;display:flex;justify-content:space-between;align-items:center;padding:38px 120px;border-bottom:1px solid rgb(var(--cizgi) / .12)">
 <a href="/" class="f brand" style="font-size:22px;letter-spacing:-0.01em">Yusuf <span class="it" style="color:var(--imza)">Kocapınar</span></a>
 <nav class="r-nav" style="display:flex;gap:44px;font-size:12px;letter-spacing:.2em;text-transform:uppercase">
 {menu.map((m) => (
@@ -92,7 +117,7 @@ const guvenlik = [
 {menu.map((m) => <a href={m.url} aria-current={m.anahtar === aktif ? 'page' : undefined}>{m.ad}</a>)}
 </nav>
 <div style="width:100%;display:flex;justify-content:space-between;margin-top:90px;padding-top:26px;border-top:1px solid rgba(237,230,216,.14);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--gece-soluk)">
-<span>© 2026 Yusuf Kocapınar</span><span style="display:flex;gap:30px"><a href="https://www.instagram.com/kpyusufi/">Instagram</a><a href="https://www.linkedin.com/in/yusufkocapinar/" lang="en">LinkedIn</a></span>
+<span>© 2026 Yusuf Kocapınar</span><button class="isik" type="button"><span class="geceye">Geceye çevir</span><span class="gunduze">Gündüze çevir</span></button><span style="display:flex;gap:30px"><a href="https://www.instagram.com/kpyusufi/">Instagram</a><a href="https://www.linkedin.com/in/yusufkocapinar/" lang="en">LinkedIn</a></span>
 </div>
 </footer>
 </div>

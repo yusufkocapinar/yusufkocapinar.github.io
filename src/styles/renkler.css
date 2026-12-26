@@ -3,6 +3,7 @@
 :root{
  --kagit:#F4F1ED;
  --murekkep:#211F1B;
+ --cizgi:34 30 25;
  --metin:#48453E;
  --soluk:#615D56;
  --silik:#6F6B64;
@@ -11,6 +12,9 @@
  --gece:#151B23;
  --gece-yazi:#E7E4DF;
  --gece-soluk:#AEAAA3;
+}
+/* Oda tonları. Aklımda kalanlar'daki çizimler gece de bu renklerde kalır. */
+:root,.iz-kare{
  --oda1:#DFE5EA;
  --oda1-yazi:#0B2230;
  --oda1-ara:#365469;
@@ -23,4 +27,28 @@
  --oda4:#2E3F52;
  --oda4-yazi:#E6ECF3;
  --oda4-ara:#B7C6D8;
+}
+/* Gece hâli: İstanbul'da 19.00 ile 07.00 arasında (Base.astro). Aynı mavinin karanlığı. */
+:root.gece{
+ color-scheme:dark;
+ --kagit:#161D26;
+ --murekkep:#E9E6E0;
+ --cizgi:231 228 223;
+ --metin:#CBC9C4;
+ --soluk:#ABADAF;
+ --silik:#989CA1;
+ --imza:#ACC1D3;
+ --gece:#0E131A;
+ --oda1:#1F2A36;
+ --oda1-yazi:#E6ECF3;
+ --oda1-ara:#A9BACB;
+ --oda2:#273544;
+ --oda2-yazi:#E6ECF3;
+ --oda2-ara:#AFC0D0;
+ --oda3:#314357;
+ --oda3-yazi:#E6ECF3;
+ --oda3-ara:#B7C6D8;
+ --oda4:#3D5269;
+ --oda4-yazi:#F0F4F8;
+ --oda4-ara:#C6D3E1;
 }

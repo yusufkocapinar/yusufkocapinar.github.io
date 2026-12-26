@@ -74,7 +74,8 @@
  .menu a[aria-current]{color:var(--imza-acik);font-style:italic}
  .r-foot>div:last-child{margin-top:34px!important;padding-top:0!important;border-top:0!important;letter-spacing:0!important;text-transform:none!important;font-size:13px!important;align-items:center;color:var(--gece-soluk)!important}
  .r-foot>div:last-child span{gap:18px!important}
- .r-foot>div:last-child a{padding:14px 0}
+ .r-foot>div:last-child :is(a,.isik){padding:14px 0}
+ .r-foot>div:last-child{flex-wrap:wrap;gap:0 18px}
 
  /* Bölüm kartlarının kendisi değil, içindeki çizim canlanır. */
  .hrk .card.gor{opacity:1;translate:none;transition:none}
