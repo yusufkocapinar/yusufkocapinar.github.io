@@ -1,8 +1,8 @@
 ---
-baslik: "Baştan"
-tur: an
-metin: "Bu site birkaç kez kuruldu, olmadı. Sonra bir akşam açıldı."
+baslik: Pertevniyal
+tur: foto
+gorsel: /medya/20251112_202202.jpg
 tarih: 2026-12-24
-ornek: true
+ornek: false
 taslak: false
 ---
