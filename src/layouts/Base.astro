@@ -1,4 +1,5 @@
 ---
+import { createHash } from 'node:crypto';
 import '../styles/renkler.css';
 import '../styles/global.css';
 import '../styles/telefon.css';
@@ -23,11 +24,40 @@ const menu = [
   { anahtar: 'hakkimda', ad: 'Hakkında', url: '/hakkimda/' },
 ];
 const canonical = new URL(Astro.url.pathname, Astro.site);
+// Sayfadaki iki küçük kod: hareketleri başlatır. Özetleri aşağıdaki güvenlik kuralına yazılır.
+const BASLAT = `if (matchMedia('(prefers-reduced-motion: no-preference)').matches && 'IntersectionObserver' in window) document.documentElement.classList.add('hrk');
+`;
+const CANLANDIR = `if (document.documentElement.classList.contains('hrk')) {
+  document.querySelectorAll('.art svg :is(path,rect,circle)').forEach((s) => s.setAttribute('pathLength', '1'));
+  const goz = new IntersectionObserver((girdiler) => girdiler.forEach((g) => {
+    if (g.isIntersecting) { g.target.classList.add('acik'); goz.unobserve(g.target); }
+  }), { threshold: 0.15 });
+  document.querySelectorAll('.card, .r-now > div, .r-foot h2').forEach((o) => { o.classList.add('gor'); goz.observe(o); });
+  document.querySelectorAll('.art').forEach((o) => goz.observe(o));
+}
+`;
+const ozet = (kod: string) => `'sha256-${createHash('sha256').update(kod).digest('base64')}'`;
+
+// İçerik güvenlik kuralı: tarayıcı yalnızca burada izin verilenleri yükler ve çalıştırır.
+// Yazılara YouTube videosu ve başka adreslerden görsel eklenebilir; başka kod çalışmaz.
+const guvenlik = [
+  "default-src 'none'",
+  `script-src ${ozet(BASLAT)} ${ozet(CANLANDIR)}`,
+  "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+  'font-src https://fonts.gstatic.com',
+  "img-src 'self' data: https:",
+  "media-src 'self' https:",
+  'frame-src https://www.youtube-nocookie.com https://www.youtube.com',
+  "base-uri 'none'",
+  "form-action 'none'",
+].join('; ');
 ---
 <!doctype html>
 <html lang="tr">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content={guvenlik}>
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{tamBaslik}</title>
 <meta name="description" content={description}>
@@ -38,9 +68,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,300;1,9..144,400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
-<script is:inline>
-if (matchMedia('(prefers-reduced-motion: no-preference)').matches && 'IntersectionObserver' in window) document.documentElement.classList.add('hrk');
-</script>
+<script is:inline set:html={BASLAT}></script>
 </head>
 <body>
 <div class="wrap">
@@ -73,15 +101,6 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && 'Intersecti
 </div>
 </footer>
 </div>
-<script is:inline>
-if (document.documentElement.classList.contains('hrk')) {
-  document.querySelectorAll('.art svg :is(path,rect,circle)').forEach((s) => s.setAttribute('pathLength', '1'));
-  const goz = new IntersectionObserver((girdiler) => girdiler.forEach((g) => {
-    if (g.isIntersecting) { g.target.classList.add('acik'); goz.unobserve(g.target); }
-  }), { threshold: 0.15 });
-  document.querySelectorAll('.card, .r-now > div, .r-foot h2').forEach((o) => { o.classList.add('gor'); goz.observe(o); });
-  document.querySelectorAll('.art').forEach((o) => goz.observe(o));
-}
-</script>
+<script is:inline set:html={CANLANDIR}></script>
 </body>
 </html>
