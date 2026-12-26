@@ -1,0 +1,17 @@
+# Siteyi derleyen araçların güncellemelerini ayda bir, tek öneride toplar.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      araclar:
+        patterns: ["*"]
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      yayin:
+        patterns: ["*"]

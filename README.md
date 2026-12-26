@@ -17,7 +17,6 @@ Her içerik bir ya da birkaç **hâle** etiketlenir: `medya`, `biyomuhendislik`,
 ## Yönetim paneli
 
 - **Asıl panel: [Pages CMS](https://app.pagescms.org).** GitHub hesabınla giriş yap, bu depoyu seç. Ayarlar `.pages.yml` dosyasında. Zengin metin editörü, görsel yükleme ve PDF/Word yükleme açık.
-- **Yedek panel: Sveltia CMS**, sitede `/admin/` adresinde. GitHub erişim anahtarınla ("Sign In with Token") girilir; anahtar depoya kaydedilmez. Ayarlar `public/admin/config.yml`.
 
 Panelden yapılan her kayıt `main` dalına commit olur ve site birkaç dakika içinde yeniden yayınlanır.
 
