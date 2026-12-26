@@ -2,8 +2,9 @@
 import { getEntry } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Portre from '../components/Portre.astro';
-import { akis, belgeler, kitaplar, kisaTarih, ayYil, akisUrl, dosyaTuru } from '../lib/site';
+import { akis, belgeler, izler, kisaTarih, ayYil, akisUrl, dosyaTuru } from '../lib/site';
 import { satir } from '../lib/satir';
+import { IZ_ADLARI } from '../lib/izler';
 
 const giris = await getEntry('sayfalar', 'giris');
 const simdi = await getEntry('sayfalar', 'simdi');
@@ -11,7 +12,7 @@ if (!giris || !simdi) throw new Error('giris.md ve simdi.md gerekli');
 
 const tumAkis = await akis();
 const tumBelgeler = await belgeler();
-const tumKitaplar = await kitaplar();
+const tumIzler = await izler();
 
 type Satir = { baslik: string; sag: string; url: string; tarih: Date };
 const akisSatiri = (e: (typeof tumAkis)[number]): Satir => ({
@@ -32,9 +33,10 @@ const medya = halListesi('medya');
 const biyo = halListesi('biyomuhendislik');
 const yazilar = tumAkis.filter((e) => e.data.tur === 'yazi');
 const kalem = yazilar.slice(0, 2).map(akisSatiri);
-const raf = tumKitaplar.slice(0, 2);
-// Raftaki kitap sırtları: gerçek kitap adları; kitap yoksa sırtlar boş kalır.
-const sirtlar = tumKitaplar.slice(0, 5).map((k) => k.data.baslik);
+const isVar = tumAkis.some((e) => e.data.tur === 'is');
+const notVar = tumAkis.some((e) => e.data.tur === 'not');
+// Odanın girişinde son iki iz; uzun cümleler satıra sığmaz, onları atla.
+const sonIzler = tumIzler.filter((i) => i.data.tur !== 'cumle').slice(0, 2);
 
 // Kalem kartındaki kâğıt: en son yazının başlığı ve ilk cümleleri.
 const sonYazi = yazilar[0];
@@ -98,7 +100,7 @@ const roller = giris.data.roller ?? [];
 <path d="M20 92l24-30 20 20 18-14 34 26"></path><path d="M160 88V56l14-9 14 9 14-9 26 16v25z"></path><circle cx="321" cy="60" r="14"></circle><path d="M290 102c6-28 56-28 62 0"></path><path d="M406 48h76M406 62h58M406 76h68"></path>
 </svg></div>
 {medya.map((s) => <a class="li" href={s.url}><span>{s.baslik}</span><span>{s.sag}</span></a>)}
-<a class="lnk" href="/isler/">İşlere bak <i></i></a>
+{isVar && <a class="lnk" href="/isler/">İşlere bak <i></i></a>}
 </div>
 
 <div class="card" style="background:var(--oda2);color:var(--oda2-yazi)">
@@ -116,7 +118,7 @@ const roller = giris.data.roller ?? [];
 {sarmal.dugum.map((x) => <circle cx={x} cy="65" r="3" fill="currentColor"></circle>)}
 </svg></div>
 {biyo.map((s) => <a class="li" href={s.url}><span>{s.baslik}</span><span>{s.sag}</span></a>)}
-<a class="lnk" href="/notlar/">Notlara bak <i></i></a>
+{notVar && <a class="lnk" href="/notlar/">Notlara bak <i></i></a>}
 </div>
 
 <div class="card" style="background:var(--oda3);color:var(--oda3-yazi)">
@@ -135,24 +137,29 @@ const roller = giris.data.roller ?? [];
 )}
 </div></div></div>
 {kalem.map((s) => <a class="li" href={s.url}><span>{s.baslik}</span><span>{s.sag}</span></a>)}
-<a class="lnk" href="/yazilar/">Yazıları oku <i></i></a>
+{yazilar.length > 0 && <a class="lnk" href="/yazilar/">Yazıları oku <i></i></a>}
 </div>
 
 <div class="card" style="background:var(--oda4);color:var(--oda4-yazi)">
 <span class="big">04</span>
-<span class="cap" style="color:var(--oda4-ara)">Raf</span>
-<h3>Okuduklarım</h3>
-<p>Kitaplığım. Okuduklarım, yarım bıraktıklarım ve altını çizdiklerim.</p>
-<div class="art"><div class="raf" style="display:flex;align-items:flex-end;gap:5px;height:170px">
-<div style="width:34px;height:150px;background:var(--kitap1);color:var(--murekkep);writing-mode:vertical-rl;transform:rotate(180deg);font-family:Fraunces,serif;font-size:13px;display:flex;align-items:center;justify-content:center;overflow:hidden;white-space:nowrap">{sirtlar[0]}</div>
-<div style="width:26px;height:128px;background:var(--kitap2);color:var(--murekkep);writing-mode:vertical-rl;transform:rotate(180deg);font-family:Fraunces,serif;font-size:12px;display:flex;align-items:center;justify-content:center;overflow:hidden;white-space:nowrap">{sirtlar[1]}</div>
-<div style="width:40px;height:162px;background:var(--kitap3);color:var(--murekkep);writing-mode:vertical-rl;transform:rotate(180deg);font-family:Fraunces,serif;font-style:italic;font-size:13px;display:flex;align-items:center;justify-content:center;overflow:hidden;white-space:nowrap;border:1px solid rgba(23,41,26,.25)">{sirtlar[2]}</div>
-<div style="width:30px;height:138px;background:var(--kitap4);color:var(--kagit);writing-mode:vertical-rl;transform:rotate(180deg);font-family:Fraunces,serif;font-size:12px;display:flex;align-items:center;justify-content:center;overflow:hidden;white-space:nowrap">{sirtlar[3]}</div>
-<div style="width:36px;height:120px;background:var(--kitap5);color:var(--murekkep);writing-mode:vertical-rl;transform:rotate(180deg);font-family:Fraunces,serif;font-size:12px;display:flex;align-items:center;justify-content:center;overflow:hidden;white-space:nowrap">{sirtlar[4]}</div>
-<div style="width:30px;height:146px;background:var(--kitap6);color:#E9E2D0;transform:rotate(7deg);transform-origin:bottom left;margin-left:4px"></div>
-</div></div>
-{raf.map((k) => <a class="li" href="/kitaplik/"><span>{k.data.baslik} · {k.data.yazar}</span><span>{k.data.durum}</span></a>)}
-<a class="lnk" href="/kitaplik/">Kitaplığa gir <i></i></a>
+<span class="cap" style="color:var(--oda4-ara)">Hatıra</span>
+<h3>Aklımda kalanlar</h3>
+<p>Bir şarkı, bir yer, bir cümle. Geçip gitmeyen küçük şeyler.</p>
+<div class="art"><svg class="yalniz-genis" width="380" height="170" viewBox="0 0 380 170" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".8" aria-hidden="true">
+<path d="M4 150h372"></path>
+<path d="M22 150V72a38 38 0 0 1 76 0v78" fill="currentColor" fill-opacity=".08"></path><path d="M22 112c13-7 25 7 38 0s25-7 38 0M22 128c13-7 25 7 38 0s25-7 38 0"></path><circle cx="66" cy="76" r="9"></circle>
+<circle cx="172" cy="98" r="52" fill="currentColor" fill-opacity=".06"></circle><circle cx="172" cy="98" r="40" stroke-width=".7"></circle><circle cx="172" cy="98" r="30" stroke-width=".7"></circle><circle cx="172" cy="98" r="16" fill="currentColor" fill-opacity=".18"></circle><circle cx="172" cy="98" r="2.5"></circle>
+<g transform="rotate(-6 290 104)"><rect x="248" y="52" width="82" height="96" fill="currentColor" fill-opacity=".08"></rect><rect x="256" y="60" width="66" height="62"></rect><path d="M256 110l20-22 15 14 11-9 20 18"></path><path d="M270 135h38"></path></g>
+</svg><svg class="serit yalniz-telefon" viewBox="0 0 520 130" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
+<path d="M0 124h520"></path>
+<path d="M18 124V62a34 34 0 0 1 68 0v62" stroke-width=".9"></path><path d="M52 28v96M18 78h68" stroke-width=".7"></path>
+<path d="M112 124V52a40 40 0 0 1 80 0v72" fill="currentColor" fill-opacity=".08"></path><path d="M112 88c13-7 27 7 40 0s27-7 40 0M112 104c13-7 27 7 40 0s27-7 40 0"></path><circle cx="160" cy="54" r="9"></circle>
+<circle cx="260" cy="72" r="52" fill="currentColor" fill-opacity=".06"></circle><circle cx="260" cy="72" r="40" stroke-width=".7"></circle><circle cx="260" cy="72" r="30" stroke-width=".7"></circle><circle cx="260" cy="72" r="16" fill="currentColor" fill-opacity=".18"></circle><circle cx="260" cy="72" r="2.5"></circle>
+<g transform="rotate(-5 370 76)"><rect x="330" y="26" width="82" height="96" fill="currentColor" fill-opacity=".08"></rect><rect x="338" y="34" width="66" height="62"></rect><path d="M338 84l20-22 15 14 11-9 20 18"></path><path d="M352 109h38"></path></g>
+<path d="M440 124l6-40h44l6 40z"></path><path d="M468 84c-2-24-14-34-26-36 0 16 8 30 26 36zM468 84c0-28 10-42 24-46 2 18-6 38-24 46z"></path>
+</svg></div>
+{sonIzler.map((z) => <a class="li" href={`/aklimda/#${z.id}`}><span>{z.data.baslik}</span><span>{IZ_ADLARI[z.data.tur]}{z.data.ornek && ' · örnek'}</span></a>)}
+{tumIzler.length > 0 && <a class="lnk" href="/aklimda/">Odaya gir <i></i></a>}
 </div>
 
 </section>

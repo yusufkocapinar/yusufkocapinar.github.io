@@ -7,10 +7,13 @@ Yusuf Kocapınar'ın kişisel sitesi. [Astro](https://astro.build) ile yapılır
 | Ne | Klasör | Sayfa |
 | --- | --- | --- |
 | Yazı, not, iş (tek akış) | `src/content/akis/` | `/yazilar/`, `/notlar/`, `/isler/` (`tur` alanına göre) |
+| Aklımda kalanlar | `src/content/izler/` | `/aklimda/` |
 | Kitaplar | `src/content/kitaplar/` | `/kitaplik/` |
 | Belgeler (PDF, Word…) | `src/content/belgeler/` + dosyalar `public/belgeler/` | `/belgeler/` |
 | Giriş, Şimdi, Hakkımda | `src/content/sayfalar/` | `/`, `/simdi/`, `/hakkimda/` |
 | Görseller | `public/medya/` | |
+
+İçinde yayınlanmış bir şey olmayan sayfa menüde görünmez.
 
 Her içerik bir ya da birkaç **hâle** etiketlenir: `medya`, `biyomuhendislik`, `kalem`, `raf`. Hâl sayfaları `/haller/<hal>/` adresindedir.
 

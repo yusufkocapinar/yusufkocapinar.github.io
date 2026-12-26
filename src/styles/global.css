@@ -89,6 +89,55 @@ a.tag:hover,.tag.on{color:var(--imza);border-color:var(--imza)}
  .prose{font-size:18.5px}
 }
 
+/* ---------- Aklımda kalanlar: her tür kendi biçiminde, iki eşit olmayan sütunda ---------- */
+.iz-grup{display:grid;grid-template-columns:7fr 5fr;gap:0 96px;align-items:start}
+.iz-grup.ters{grid-template-columns:5fr 7fr}
+.iz-grup.tek{grid-template-columns:minmax(0,720px);justify-content:center}
+.iz-sutun{display:flex;flex-direction:column;gap:96px;min-width:0}
+.iz-sutun+.iz-sutun{padding-top:120px}
+.iz{position:relative;margin:0;scroll-margin-top:40px;min-width:0}
+.iz-ad{margin:22px 0 0;display:flex;gap:14px;align-items:baseline;flex-wrap:wrap}
+.iz h2{margin:8px 0 0;font-family:'Fraunces',serif;font-weight:300;font-size:36px;line-height:1.12;letter-spacing:-.025em;overflow-wrap:anywhere}
+.iz .kimden{margin:6px 0 0;font-family:'Fraunces',serif;font-style:italic;font-size:18px;color:var(--soluk)}
+.iz .soz{margin:12px 0 0;font-family:'Fraunces',serif;font-weight:300;font-size:19px;line-height:1.55;color:var(--metin);max-width:30em}
+.iz .git{display:inline-block;margin-top:10px;padding:6px 0;font-family:'Fraunces',serif;font-style:italic;font-size:17px;color:var(--imza);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
+.ornek{font-size:11px;letter-spacing:.06em;color:var(--imza);border:1px dashed var(--imza);border-radius:40px;padding:2px 9px}
+.iz-kare{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.iz-kare>svg{display:block;width:100%;height:100%}
+.iz-kare>img{display:block;width:100%;height:100%;object-fit:cover}
+.iz-sarki .iz-kare{aspect-ratio:16/10;background:var(--oda2);color:var(--oda2-yazi);border-radius:4px}
+.iz-yer .iz-kare{aspect-ratio:4/5;max-width:440px;background:var(--oda3);color:var(--oda3-yazi);border-radius:50vw 50vw 3px 3px}
+.iz-foto .iz-kare{aspect-ratio:4/3;background:var(--oda1);color:var(--oda1-ara);outline:1px solid rgba(34,30,25,.12);border:14px solid #FBFAF7;box-shadow:0 14px 34px rgba(21,27,35,.12)}
+.iz-foto .iz-kare.dogal{aspect-ratio:auto}
+.iz-film .iz-kare{aspect-ratio:2.2;background:var(--oda4);color:var(--oda4-yazi)}
+.iz-film .iz-kare::before,.iz-film .iz-kare::after{content:"";position:absolute;z-index:1;left:0;right:0;height:11%;background:var(--gece)}
+.iz-film .iz-kare::before{top:0}.iz-film .iz-kare::after{bottom:0}
+.iz-esya .iz-kare{aspect-ratio:1;max-width:340px;border-radius:50%;background:var(--oda1);color:var(--oda1-yazi)}
+.iz-an{border-top:1px solid var(--imza);padding-top:4px}
+.iz-an h2{font-size:46px}
+.iz-an .soz{font-size:22px}
+.iz-an .iz-kare{margin-top:22px;aspect-ratio:3/2}
+.iz-cumle{margin:130px auto;max-width:980px;text-align:center}
+.iz-cumle:first-child{margin-top:60px}
+.iz-cumle:last-child{margin-bottom:60px}
+.iz-cumle blockquote{margin:0;font-family:'Fraunces',serif;font-style:italic;font-weight:300;font-size:64px;line-height:1.14;letter-spacing:-.03em;color:var(--imza);text-wrap:balance}
+.iz-cumle .soz{margin-inline:auto}
+.iz-cumle .iz-ad{justify-content:center}
+@media (max-width:1100px){.iz-grup,.iz-grup.ters{column-gap:56px}.iz-cumle blockquote{font-size:52px}}
+@media (max-width:820px){
+ .iz-grup,.iz-grup.ters,.iz-grup.tek{display:flex;flex-direction:column;gap:68px;align-items:stretch}
+ .iz-sutun{display:contents}
+ .iz{order:var(--sira)}
+ .iz h2{font-size:32px}
+ .iz-an h2{font-size:40px}
+ .iz-an .soz{font-size:20px}
+ .iz-yer .iz-kare{width:74vw;margin-left:auto}
+ .iz-esya .iz-kare{width:62vw}
+ .iz-sarki .iz-kare,.iz-film .iz-kare{margin:0 -22px;border-radius:0}
+ .iz-cumle{margin:84px 0}
+ .iz-cumle blockquote{font-size:min(11vw,56px)}
+}
+
 /* ---------- İnce ayrıntılar ---------- */
 ::selection{background:var(--imza);color:var(--kagit)}
 :focus-visible{outline:2px solid var(--imza);outline-offset:4px;border-radius:2px}
@@ -112,15 +161,11 @@ p{text-wrap:pretty}
  .hrk .gor{opacity:0;translate:0 18px;transition:opacity .6s,translate .6s cubic-bezier(.2,.7,.2,1)}
  .hrk .gor.acik{opacity:1;translate:none}
 
- /* Kart çizimleri kendini çizer, kâğıt aralanır, kitaplar rafa yerleşir. */
+ /* Kart çizimleri kendini çizer, kâğıt aralanır. */
  .hrk .art svg :is(path,rect,circle){stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.3s .25s ease-in-out}
  .hrk .art.acik svg :is(path,rect,circle){stroke-dashoffset:0}
  .hrk .kagit>:first-child{rotate:3deg;transition:rotate .7s .4s cubic-bezier(.2,.7,.2,1)}
  .hrk .acik .kagit>:first-child{rotate:none}
- .hrk .raf>div{opacity:0;translate:0 -16px;transition:opacity .35s,translate .5s cubic-bezier(.2,.7,.2,1)}
- .hrk .acik .raf>div{opacity:1;translate:none}
- .hrk .raf>:nth-child(1){transition-delay:.2s}.hrk .raf>:nth-child(2){transition-delay:.27s}.hrk .raf>:nth-child(3){transition-delay:.34s}
- .hrk .raf>:nth-child(4){transition-delay:.41s}.hrk .raf>:nth-child(5){transition-delay:.48s}.hrk .raf>:nth-child(6){transition-delay:.6s}
 }
 @keyframes perde{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0)}}
 @keyframes kay{from{opacity:0;translate:-26px 26px}to{opacity:1;translate:none}}

@@ -31,6 +31,23 @@ export async function belgeler() {
   return (await getCollection('belgeler', yayinda)).sort(yeniden);
 }
 
+export async function izler() {
+  return (await getCollection('izler', yayinda)).sort(yeniden);
+}
+
+/** Menüdeki sayfalar. İçinde yayınlanmış bir şey olmayan sayfa menüde görünmez. */
+export async function menuListesi() {
+  const yazi = (await akis()).some((e) => e.data.tur === 'yazi');
+  return [
+    { anahtar: 'giris', ad: 'Giriş', url: '/', dolu: true },
+    { anahtar: 'yazilar', ad: 'Yazılar', url: '/yazilar/', dolu: yazi },
+    { anahtar: 'aklimda', ad: 'Aklımda kalanlar', url: '/aklimda/', dolu: (await izler()).length > 0 },
+    { anahtar: 'kitaplik', ad: 'Kitaplık', url: '/kitaplik/', dolu: (await kitaplar()).length > 0 },
+    { anahtar: 'belgeler', ad: 'Belgeler', url: '/belgeler/', dolu: (await belgeler()).length > 0 },
+    { anahtar: 'hakkimda', ad: 'Hakkında', url: '/hakkimda/', dolu: true },
+  ].filter((m) => m.dolu);
+}
+
 export const akisUrl = (e: { id: string; data: { tur: keyof typeof TUR_BOLUM } }) =>
   `/${TUR_BOLUM[e.data.tur]}/${e.id}/`;
 

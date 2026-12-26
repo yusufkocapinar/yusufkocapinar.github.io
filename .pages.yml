@@ -73,6 +73,69 @@ content:
         options:
           media: gorseller
 
+  # ---------- Aklımda kalanlar ----------
+  - name: izler
+    label: Aklımda kalanlar
+    type: collection
+    path: src/content/izler
+    filename: "{primary}.md"
+    view:
+      fields: [baslik, tur, tarih, ornek]
+      primary: baslik
+    fields:
+      - name: baslik
+        label: Başlık
+        type: string
+        description: Şarkının, yerin, filmin adı. Cümle eklerken cümlenin kendisi.
+        required: true
+      - name: tur
+        label: Tür
+        type: select
+        description: Sayfada nasıl görüneceğini belirler.
+        required: true
+        default: an
+        options:
+          values:
+            - { value: sarki, label: Şarkı }
+            - { value: yer, label: Yer }
+            - { value: cumle, label: Cümle }
+            - { value: foto, label: Fotoğraf }
+            - { value: film, label: Film }
+            - { value: esya, label: Eşya }
+            - { value: an, label: An }
+      - name: kimden
+        label: Kimden
+        type: string
+        description: Söyleyen, yazan ya da çeken. Boş kalabilir.
+      - name: metin
+        label: Neden aklında kaldı
+        type: text
+        description: Bir iki cümle yeter. Boş da kalabilir.
+      - name: gorsel
+        label: Görsel
+        type: image
+        description: Boş bırakırsan türüne göre bir çizim görünür.
+        options:
+          media: gorseller
+      - name: baglanti
+        label: Bağlantı
+        type: string
+        description: "Şarkının ya da yerin adresi (https:// ile başlasın). Boş kalabilir."
+      - name: tarih
+        label: Tarih
+        type: date
+        description: En yeni tarihli olan en üstte durur.
+        required: true
+      - name: ornek
+        label: Örnek (yer tutucu)
+        type: boolean
+        description: Açıkken yanında "örnek" yazar. Kendi yazdıklarında kapalı kalsın.
+        default: false
+      - name: taslak
+        label: Taslak (yayında görünmesin)
+        type: boolean
+        default: false
+
   # ---------- Kitaplık ----------
   - name: kitaplar
     label: Kitaplık

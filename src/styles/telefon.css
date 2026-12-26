@@ -51,8 +51,6 @@
  .kagit{width:84vw!important;max-width:440px;margin-bottom:16px}
  .kagit>div{left:0!important;width:100%!important}
  .kagit.bos>:last-child{background:repeating-linear-gradient(#FBF8EF 0 27px,#d9cfb8 27px 28px)!important;transform:rotate(2.5deg)}
- .raf{height:46vw!important;max-height:240px;width:100%;justify-content:center;border-bottom:1.5px solid}
- .raf>div{zoom:1.08}
 
  /* Bu aralar */
  .r-now{display:block!important;padding:84px 22px 92px!important;border-top:0!important;background:var(--kagit)}
