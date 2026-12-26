@@ -3,11 +3,12 @@ import { createHash } from 'node:crypto';
 import '../styles/renkler.css';
 import '../styles/global.css';
 import '../styles/telefon.css';
+import { menuListesi } from '../lib/site';
 
 interface Props {
   title?: string;
   description?: string;
-  aktif?: 'giris' | 'yazilar' | 'kitaplik' | 'belgeler' | 'hakkimda' | null;
+  aktif?: 'giris' | 'yazilar' | 'aklimda' | 'kitaplik' | 'belgeler' | 'hakkimda' | null;
 }
 const {
   title,
@@ -16,13 +17,7 @@ const {
 } = Astro.props;
 const tamBaslik = title ? `${title} · Yusuf Kocapınar` : 'Yusuf Kocapınar';
 
-const menu = [
-  { anahtar: 'giris', ad: 'Giriş', url: '/' },
-  { anahtar: 'yazilar', ad: 'Yazılar', url: '/yazilar/' },
-  { anahtar: 'kitaplik', ad: 'Kitaplık', url: '/kitaplik/' },
-  { anahtar: 'belgeler', ad: 'Belgeler', url: '/belgeler/' },
-  { anahtar: 'hakkimda', ad: 'Hakkında', url: '/hakkimda/' },
-];
+const menu = await menuListesi();
 const canonical = new URL(Astro.url.pathname, Astro.site);
 // Sayfadaki iki küçük kod: hareketleri başlatır. Özetleri aşağıdaki güvenlik kuralına yazılır.
 const BASLAT = `if (matchMedia('(prefers-reduced-motion: no-preference)').matches && 'IntersectionObserver' in window) document.documentElement.classList.add('hrk');
@@ -32,7 +27,7 @@ const CANLANDIR = `if (document.documentElement.classList.contains('hrk')) {
   const goz = new IntersectionObserver((girdiler) => girdiler.forEach((g) => {
     if (g.isIntersecting) { g.target.classList.add('acik'); goz.unobserve(g.target); }
   }), { threshold: 0.15 });
-  document.querySelectorAll('.card, .r-now > div, .r-foot h2').forEach((o) => { o.classList.add('gor'); goz.observe(o); });
+  document.querySelectorAll('.card, .iz, .r-now > div, .r-foot h2').forEach((o) => { o.classList.add('gor'); goz.observe(o); });
   document.querySelectorAll('.art').forEach((o) => goz.observe(o));
 }
 `;
@@ -91,7 +86,7 @@ const guvenlik = [
 <footer class="r-foot" style="position:relative;background:var(--gece);color:var(--gece-yazi);padding:110px 120px 56px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:20px">
 <span class="cap" style="color:var(--gece-soluk)">Kapı açık</span>
 <h2 class="f" style="margin:0;font-size:64px;font-weight:300;letter-spacing:-0.03em">Merhaba demek <span class="it" style="color:var(--imza-acik)">istersen</span></h2>
-<p class="f" style="margin:0;font-size:20px;font-weight:300;line-height:1.5;color:var(--gece-soluk);max-width:560px">Bir yazıya cevap, bir kitap önerisi ya da sadece selam. Hepsine sevinirim.</p>
+<p class="f" style="margin:0;font-size:20px;font-weight:300;line-height:1.5;color:var(--gece-soluk);max-width:560px">Bir şarkı, görülecek bir yer ya da sadece selam. Hepsine sevinirim.</p>
 <p class="f it" style="margin:8px 0 0;font-size:22px;color:var(--gece-yazi);border-bottom:1px solid var(--imza-acik);padding-bottom:4px"><a href="mailto:yusufkocapinar92@gmail.com">yusufkocapinar92@gmail.com</a></p>
 <nav class="menu yalniz-telefon" id="menu" aria-label="Menü">
 {menu.map((m) => <a href={m.url} aria-current={m.anahtar === aktif ? 'page' : undefined}>{m.ad}</a>)}

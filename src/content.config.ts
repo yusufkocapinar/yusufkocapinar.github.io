@@ -3,6 +3,7 @@ import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
 import { HALLER } from './lib/haller';
+import { IZ_TURLERI } from './lib/izler';
 
 const hal = z.enum(HALLER);
 
@@ -44,6 +45,22 @@ const belgeler = defineCollection({
   }),
 });
 
+/** Aklımda kalanlar: bir şarkı, bir yer, bir cümle… `tur` sayfada nasıl çizileceğini belirler. */
+const izler = defineCollection({
+  loader: glob({ base: './src/content/izler', pattern: '**/*.md' }),
+  schema: z.object({
+    baslik: z.string(),
+    tur: z.enum(IZ_TURLERI).default('an'),
+    kimden: z.string().nullish(),
+    metin: z.string().nullish(),
+    gorsel: z.string().nullish(),
+    baglanti: z.string().nullish(),
+    tarih: z.coerce.date(),
+    ornek: z.boolean().nullish().transform((v) => v ?? false),
+    taslak: z.boolean().nullish().transform((v) => v ?? false),
+  }),
+});
+
 /** Tekil sayfalar: Giriş, Şimdi, Hakkımda. */
 const sayfalar = defineCollection({
   loader: glob({ base: './src/content/sayfalar', pattern: '**/*.md' }),
@@ -60,4 +77,4 @@ const sayfalar = defineCollection({
   }),
 });
 
-export const collections = { akis, kitaplar, belgeler, sayfalar };
+export const collections = { akis, kitaplar, belgeler, izler, sayfalar };

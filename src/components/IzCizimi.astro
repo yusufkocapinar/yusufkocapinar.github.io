@@ -1,0 +1,42 @@
+---
+import type { IzTuru } from '../lib/izler';
+/** Görseli olmayan izlerin çizimi. */
+interface Props { tur: IzTuru }
+const { tur } = Astro.props;
+const oluklar = [150, 138, 126, 114, 102, 90, 78];
+const dalga = (y: number, g: number) => `M-20 ${y}` + Array.from({ length: 11 }, (_, i) => `q${g / 2} ${i % 2 ? 9 : -9} ${g} 0`).join('');
+// Soğan zarı: kaydırılmış tuğla dizilişinde hücreler ve çekirdekleri.
+const hucreler = Array.from({ length: 8 }, (_, r) =>
+  Array.from({ length: 5 }, (_, c) => ({ x: c * 96 - 70 + (r % 2) * 48, y: r * 44 - 20, n: (r * 5 + c * 3) % 7 })),
+).flat();
+---
+{tur === 'sarki' && (
+<svg viewBox="0 0 480 300" preserveAspectRatio="xMidYMid slice" fill="none" stroke="currentColor" aria-hidden="true">
+<circle cx="300" cy="190" r="162" fill="currentColor" fill-opacity=".92" stroke="none"></circle>
+<g stroke="var(--oda2)" stroke-width=".7" opacity=".45">{oluklar.map((r) => <circle cx="300" cy="190" r={r}></circle>)}</g>
+<circle cx="300" cy="190" r="54" fill="var(--oda1)" stroke="none"></circle><circle cx="300" cy="190" r="44" stroke-width=".8" opacity=".5"></circle><circle cx="300" cy="190" r="5" fill="currentColor"></circle>
+<g stroke-width="2.4" stroke-linecap="round"><path d="M74 44v96l118 76"></path><path d="M186 206l22 18" stroke-width="9"></path></g><circle cx="74" cy="44" r="15" fill="var(--oda2)" stroke-width="2"></circle>
+</svg>)}
+{tur === 'yer' && (
+<svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+<circle cx="262" cy="176" r="42" fill="var(--oda1)" stroke="none"></circle>
+<path d="M-10 268h52l10-14 12 14h40v-46h6v46h30c4-34 60-34 64 0h28v-58h6v58h54l14-10 16 10h90" fill="currentColor" fill-opacity=".14"></path>
+<path d="M-10 268h420v240H-10z" fill="currentColor" fill-opacity=".16" stroke="none"></path>
+<g opacity=".8"><path d={dalga(300, 44)}></path><path d={dalga(334, 48)}></path><path d={dalga(374, 54)}></path></g>
+<path d="M-10 432h420M-10 446h420" stroke-width="2"></path><path d="M40 432v80M130 432v80M220 432v80M310 432v80M400 432v80" stroke-width="2"></path>
+</svg>)}
+{tur === 'foto' && (
+<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
+<circle cx="286" cy="92" r="24"></circle><path d="M-10 236l110-108 74 70 52-44 184 150"></path><path d="M-10 268l96-46 88 34 70-26 166 60" opacity=".5"></path>
+</svg>)}
+{tur === 'film' && (
+<svg viewBox="0 0 440 200" preserveAspectRatio="xMidYMid slice" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
+<path d="M-10 150c70-42 120-34 180-14s150 10 280-30v100H-10z" fill="currentColor" fill-opacity=".1"></path>
+<path d="M236 138l10-34 10 34M246 104V58M228 66h36M232 78h28M222 54l48 0"></path>
+<path d="M150 129v-20l17-13 17 13v26" fill="currentColor" fill-opacity=".16"></path><path d="M163 133v-12h8v13"></path>
+<circle cx="352" cy="58" r="13" fill="currentColor" fill-opacity=".8" stroke="none"></circle>
+</svg>)}
+{tur === 'esya' && (
+<svg viewBox="0 0 340 300" preserveAspectRatio="xMidYMid slice" fill="none" stroke="currentColor" stroke-width="1.1" aria-hidden="true">
+<g transform="rotate(-14 170 150)">{hucreler.map((h) => <Fragment><rect x={h.x} y={h.y} width="96" height="44" rx="11" fill="currentColor" fill-opacity={0.02 + h.n * 0.014}></rect><circle cx={h.x + 22 + h.n * 8} cy={h.y + 16 + (h.n % 3) * 6} r="5" fill="currentColor" fill-opacity=".55" stroke="none"></circle></Fragment>)}</g>
+</svg>)}

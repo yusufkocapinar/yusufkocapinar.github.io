@@ -1,0 +1,30 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import IzCizimi from './IzCizimi.astro';
+import { IZ_ADLARI } from '../lib/izler';
+import { satir } from '../lib/satir';
+import { ayYil } from '../lib/site';
+
+interface Props { iz: CollectionEntry<'izler'>; sira: number }
+const { iz, sira } = Astro.props;
+const { baslik, tur, kimden, metin, gorsel, baglanti, tarih, ornek } = iz.data;
+const adres = baglanti && /^https?:\/\//.test(baglanti) ? baglanti : null;
+const GIT: Partial<Record<typeof tur, string>> = { sarki: 'Dinle', yer: 'Haritada gör', film: 'Filme bak' };
+const kareli = !!gorsel || (tur !== 'an' && tur !== 'cumle');
+---
+<article class:list={['iz', `iz-${tur}`]} id={iz.id} style={`--sira:${sira}`}>
+{kareli && tur !== 'cumle' && (
+  <div class:list={['iz-kare', { dogal: tur === 'foto' && gorsel }]}>
+  {gorsel ? <img src={gorsel} alt={baslik} loading="lazy"> : <IzCizimi tur={tur} />}
+  </div>
+)}
+{tur === 'cumle' && <blockquote>{baslik}</blockquote>}
+<div class="iz-ad">
+<span class="cap">{tur === 'cumle' && kimden ? kimden : IZ_ADLARI[tur]}{!ornek && tur === 'an' && ` · ${ayYil(tarih)}`}</span>
+{ornek && <span class="ornek">örnek</span>}
+</div>
+{tur !== 'cumle' && <h2>{baslik}</h2>}
+{tur !== 'cumle' && kimden && <p class="kimden">{kimden}</p>}
+{metin && <p class="soz" set:html={satir(metin)}></p>}
+{adres && <a class="git" href={adres} target="_blank" rel="noopener">{GIT[tur] ?? 'Bağlantıya git'}</a>}
+</article>
