@@ -1,23 +1,24 @@
 ---
 import { getEntry } from 'astro:content';
 import Base from '../layouts/Base.astro';
-import AkisListesi from '../components/AkisListesi.astro';
-import IzDuvari from '../components/IzDuvari.astro';
 import Portre from '../components/Portre.astro';
-import { akis, izler, ayYil } from '../lib/site';
-import { satir } from '../lib/satir';
+import { menuListesi, sonGuncellemeler, uzunTarih } from '../lib/site';
 
 const giris = await getEntry('sayfalar', 'giris');
-const simdi = await getEntry('sayfalar', 'simdi');
-if (!giris || !simdi) throw new Error('giris.md ve simdi.md gerekli');
+if (!giris) throw new Error('giris.md gerekli');
 
-const tumAkis = await akis();
-const yazilar = tumAkis.filter((e) => e.data.tur === 'yazi');
-const sonYazilar = tumAkis.slice(0, 3);
-
-// Ana sayfada dört iz durur: önce Yusuf'un kendi ekledikleri, yer kalırsa örnekler.
-const tumIzler = await izler();
-const secilenler = [...tumIzler.filter((i) => !i.data.ornek), ...tumIzler.filter((i) => i.data.ornek)].slice(0, 4);
+// İçindekiler: menüdeki dolu sayfalar ve Bu aralar. Boş sayfa burada da görünmez.
+const SOZLER: Record<string, string> = {
+  aklimda: 'Bir şarkı, bir yer, bir cümle.',
+  yazilar: 'Denemeler, notlar, aklıma takılanlar.',
+  kitaplik: 'Okuduklarım ve yarım bıraktıklarım.',
+  belgeler: 'Paylaştığım dosyalar.',
+  hakkimda: 'Ben kimim ve bu site neden var.',
+};
+const sayfalar = (await menuListesi()).filter((m) => m.anahtar !== 'giris').map((m) => ({ ...m, soz: SOZLER[m.anahtar] }));
+const hakkinda = sayfalar.pop()!;
+const icindekiler = [...sayfalar, { ad: 'Bu aralar', url: '/simdi/', soz: 'Şu sıralar neyle uğraşıyorum.' }, hakkinda];
+const guncellemeler = await sonGuncellemeler();
 const roller = giris.data.roller ?? [];
 ---
 <Base aktif="giris">
@@ -36,32 +37,18 @@ const roller = giris.data.roller ?? [];
 <Portre portre={giris.data.portre} />
 </section>
 
-{secilenler.length > 0 && <section class="ev-izler">
-<header>
-<h2><a href="/aklimda/">Aklımda <em>kalanlar</em></a></h2>
-{tumIzler.length > secilenler.length && <a class="lnk" href="/aklimda/">Hepsine bak <i></i></a>}
-</header>
-<IzDuvari liste={secilenler} />
-</section>}
-
-{sonYazilar.length > 0 && <section class="ev-yazilar">
-<header>
-<h2>Yazdıklarım</h2>
-{yazilar.length > 0 && <a class="lnk" href="/yazilar/">Yazıları oku <i></i></a>}
-</header>
-<AkisListesi girdiler={sonYazilar} />
-</section>}
-
-<section class="r-now" style="position:relative;padding:110px 120px;display:grid;grid-template-columns:1fr 1.7fr;gap:96px;border-top:1px solid rgba(34,30,25,.12)">
-<div style="display:flex;flex-direction:column;gap:14px">
-<span class="cap">Şimdi</span>
-<h2 class="f" style="margin:0;font-size:56px;font-weight:300;letter-spacing:-0.03em;line-height:1"><a href="/simdi/">Bu <span class="it" style="color:var(--imza)">aralar</span></a></h2>
-{simdi.data.guncelleme && <p class="f it" style="margin:6px 0 0;font-size:17px;color:var(--soluk)">Son güncelleme: {ayYil(simdi.data.guncelleme)}</p>}
-</div>
-<div style="display:flex;flex-direction:column">
-{(simdi.data.maddeler ?? []).map((m, i, arr) => (
-  <div class="r-row" style={`display:grid;grid-template-columns:170px 1fr;padding:24px 0;border-top:1px solid rgba(34,30,25,.14)${i === arr.length - 1 ? ';border-bottom:1px solid rgba(34,30,25,.14)' : ''}`}><span class="cap" style="padding-top:6px">{m.etiket}</span><span class="f" style="font-size:23px;font-weight:300;line-height:1.45" set:html={satir(m.metin)}></span></div>
+<nav class="icindekiler" id="menu" aria-label="İçindekiler">
+{icindekiler.map((b, i) => (
+  <a href={b.url}><span class="no">{String(i + 1).padStart(2, '0')}</span><h2>{b.ad}</h2><p>{b.soz}</p></a>
 ))}
-</div>
-</section>
+</nav>
+
+{guncellemeler.length > 0 && <section class="son">
+<h2>Son güncellemeler</h2>
+<ul>
+{guncellemeler.map((g) => (
+  <li><a href={g.url}><time datetime={g.tarih.toISOString().slice(0, 10)}>{uzunTarih(g.tarih)}</time><span class="ad">{g.baslik}</span><span class="tur">{g.tur}</span></a></li>
+))}
+</ul>
+</section>}
 </Base>
