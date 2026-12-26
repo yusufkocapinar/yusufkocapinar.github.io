@@ -17,6 +17,7 @@ const akis = defineCollection({
     haller: z.array(hal).nullish().transform((v) => v ?? []),
     ozet: z.string().nullish(),
     kapak: z.string().nullish(),
+    ornek: z.boolean().nullish().transform((v) => v ?? false),
     taslak: z.boolean().nullish().transform((v) => v ?? false),
   }),
 });

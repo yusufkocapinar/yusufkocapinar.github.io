@@ -36,7 +36,7 @@ content:
       - name: tur
         label: Tür
         type: select
-        description: Hangi sayfada görüneceğini belirler (Yazılar, Notlar ya da İşler).
+        description: Yazı ve Not, Yazılar sayfasında görünür; İş kendi sayfasında.
         default: yazi
         options:
           values:
@@ -63,6 +63,11 @@ content:
         type: image
         options:
           media: gorseller
+      - name: ornek
+        label: Örnek (yer tutucu)
+        type: boolean
+        description: Açıkken yanında "örnek" yazar. Kendi yazdıklarında kapalı kalsın.
+        default: false
       - name: taslak
         label: Taslak (yayında görünmesin)
         type: boolean
