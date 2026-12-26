@@ -1,4 +1,4 @@
-import { getCollection, getEntry } from 'astro:content';
+import { getCollection } from 'astro:content';
 
 import { IZ_ADLARI } from './izler';
 
@@ -57,13 +57,11 @@ const TUR_ADI = { yazi: 'Yazı', not: 'Not', is: 'İş' } as const;
 
 /** Siteye en son eklenenler, yeniden eskiye. Örnekler sayılmaz. */
 export async function sonGuncellemeler(adet = 5) {
-  const simdi = await getEntry('sayfalar', 'simdi');
   const hepsi = [
     ...(await izler()).filter((i) => !i.data.ornek).map((i) => ({ baslik: i.data.baslik, tur: IZ_ADLARI[i.data.tur], url: `/aklimda/#${i.id}`, tarih: i.data.tarih })),
     ...(await akis()).map((e) => ({ baslik: e.data.baslik, tur: TUR_ADI[e.data.tur], url: akisUrl(e), tarih: e.data.tarih })),
     ...(await kitaplar()).map((k) => ({ baslik: k.data.baslik, tur: 'Kitap', url: `/kitaplik/#${k.id}`, tarih: k.data.tarih })),
     ...(await belgeler()).map((b) => ({ baslik: b.data.baslik, tur: 'Belge', url: '/belgeler/', tarih: b.data.tarih })),
-    ...(simdi?.data.guncelleme ? [{ baslik: 'Bu aralar', tur: 'Güncellendi', url: '/simdi/', tarih: simdi.data.guncelleme }] : []),
   ];
   return hepsi.sort((a, b) => b.tarih.valueOf() - a.tarih.valueOf()).slice(0, adet);
 }

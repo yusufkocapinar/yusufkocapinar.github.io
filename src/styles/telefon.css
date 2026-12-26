@@ -31,11 +31,6 @@
  .lnk i{width:34px}
 
 
- /* Bu aralar sayfası */
- .r-row{grid-template-columns:26vw 1fr!important;padding:16px 0!important;align-items:baseline}
- .r-row .cap{display:block;padding:0!important;font:italic 17px 'Fraunces',serif;letter-spacing:0;text-transform:none;color:var(--soluk)}
- .r-row .f{font-size:21px!important}
-
  /* Sayfa sonu ve menü */
  .r-foot{align-items:stretch!important;text-align:left!important;gap:0!important;padding:76px 22px 34px!important}
  .r-foot>.cap{display:none}

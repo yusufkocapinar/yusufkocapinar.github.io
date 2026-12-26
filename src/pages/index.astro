@@ -7,7 +7,7 @@ import { menuListesi, sonGuncellemeler, uzunTarih } from '../lib/site';
 const giris = await getEntry('sayfalar', 'giris');
 if (!giris) throw new Error('giris.md gerekli');
 
-// İçindekiler: menüdeki dolu sayfalar ve Bu aralar. Boş sayfa burada da görünmez.
+// İçindekiler: menüdeki dolu sayfalar. Boş sayfa burada da görünmez.
 const SOZLER: Record<string, string> = {
   aklimda: 'Bir şarkı, bir yer, bir cümle.',
   yazilar: 'Denemeler, notlar, aklıma takılanlar.',
@@ -15,9 +15,7 @@ const SOZLER: Record<string, string> = {
   belgeler: 'Paylaştığım dosyalar.',
   hakkimda: 'Ben kimim ve bu site neden var.',
 };
-const sayfalar = (await menuListesi()).filter((m) => m.anahtar !== 'giris').map((m) => ({ ...m, soz: SOZLER[m.anahtar] }));
-const hakkinda = sayfalar.pop()!;
-const icindekiler = [...sayfalar, { ad: 'Bu aralar', url: '/simdi/', soz: 'Şu sıralar neyle uğraşıyorum.' }, hakkinda];
+const icindekiler = (await menuListesi()).filter((m) => m.anahtar !== 'giris').map((m) => ({ ...m, soz: SOZLER[m.anahtar] }));
 const guncellemeler = await sonGuncellemeler();
 const roller = giris.data.roller ?? [];
 ---

@@ -249,36 +249,6 @@ content:
         options:
           media: gorseller
 
-  - name: simdi
-    label: Şimdi (Bu aralar)
-    type: file
-    path: src/content/sayfalar/simdi.md
-    fields:
-      - name: baslik
-        label: Başlık
-        type: string
-        required: true
-      - name: guncelleme
-        label: Son güncelleme
-        type: date
-      - name: maddeler
-        label: Maddeler
-        type: object
-        list: true
-        description: "Metinde *italik* ve [bağlantı](/belgeler/) yazabilirsin."
-        fields:
-          - name: etiket
-            label: Etiket
-            type: string
-          - name: metin
-            label: Metin
-            type: string
-      - name: body
-        label: Alt not
-        type: rich-text
-        options:
-          media: gorseller
-
   - name: hakkimda
     label: Hakkında
     type: file
