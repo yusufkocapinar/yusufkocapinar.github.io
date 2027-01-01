@@ -6,7 +6,7 @@ import { olcu } from '../lib/gorsel.mjs';
 /** İzleri sırasıyla iki sütuna dizer; cümleler sayfayı boydan boya böler. */
 interface Props { liste: CollectionEntry<'izler'>[] }
 type Oge = { iz: CollectionEntry<'izler'>; sira: number };
-type Grup = { cumle: Oge } | { sol: Oge[]; sag: Oge[]; solBoy: number; sagBoy: number; ters: boolean };
+type Grup = { cumle: Oge } | { sol: Oge[]; sag: Oge[]; ters: boolean };
 
 // Kabaca boy hesabı; birim, on iki parçalık sayfanın bir parçası.
 const YAZI = 2.5;
@@ -19,33 +19,35 @@ const oranlar = await Promise.all(Astro.props.liste.map(async ({ data }) => {
   return width && height ? height / width : ORAN.foto;
 }));
 
-// Cümleler sayfayı boydan boya böler; aralarındakiler sırayla iki sütuna dağılır.
-const gruplar: Grup[] = [];
-let ters = false;
-let acik: Extract<Grup, { sol: Oge[] }> | null = null;
+// Cümleler sayfayı boydan boya böler; aralarındakiler birer gruptur.
+const obekler: (Oge | Oge[])[] = [];
 Astro.props.liste.forEach((iz, sira) => {
   const oge = { iz, sira };
-  if (iz.data.tur === 'cumle') {
-    gruplar.push({ cumle: oge });
-    acik = null;
-    return;
-  }
-  if (!acik) {
-    acik = { sol: [], sag: [], solBoy: 0, sagBoy: SAG_BOSLUK, ters };
-    ters = !ters;
-    gruplar.push(acik);
-  }
-  // İlk iz solda başlar; sonrakiler o an daha kısa duran sütuna gider.
-  const [solEn, sagEn] = acik.ters ? [5, 7] : [7, 5];
-  const boy = (en: number) => YAZI + Math.min(en, EN_FAZLA[iz.data.tur] ?? en) * oranlar[sira];
-  if (acik.solBoy <= acik.sagBoy) {
-    acik.sol.push(oge);
-    acik.solBoy += boy(solEn);
-  } else {
-    acik.sag.push(oge);
-    acik.sagBoy += boy(sagEn);
-  }
+  const son = obekler.at(-1);
+  if (iz.data.tur === 'cumle') obekler.push(oge);
+  else if (Array.isArray(son)) son.push(oge);
+  else obekler.push([oge]);
 });
+
+const boy = ({ iz, sira }: Oge, en: number) => YAZI + Math.min(en, EN_FAZLA[iz.data.tur] ?? en) * oranlar[sira];
+
+/** İlk iz solda kalır, diğerleri iki sütunun boyu en yakın olacak şekilde dağılır. */
+function dagit(ogeler: Oge[], ters: boolean): Grup {
+  const [solEn, sagEn] = ters ? [5, 7] : [7, 5];
+  // Çok kalabalık grupta bütün dağılımlar denenmez; son izler sırayla bölünür.
+  const denenen = Math.min(ogeler.length - 1, 12);
+  let enIyi = { fark: Infinity, maske: 0 };
+  const sagda = (i: number, maske: number) => i > 0 && (i <= denenen ? !!(maske & (1 << (i - 1))) : i % 2 === 1);
+  for (let maske = 0; maske < 1 << denenen; maske++) {
+    let fark = -SAG_BOSLUK;
+    ogeler.forEach((o, i) => { fark += sagda(i, maske) ? -boy(o, sagEn) : boy(o, solEn); });
+    if (Math.abs(fark) < enIyi.fark) enIyi = { fark: Math.abs(fark), maske };
+  }
+  return { sol: ogeler.filter((_, i) => !sagda(i, enIyi.maske)), sag: ogeler.filter((_, i) => sagda(i, enIyi.maske)), ters };
+}
+
+let ters = true;
+const gruplar: Grup[] = obekler.map((o) => (Array.isArray(o) ? dagit(o, (ters = !ters)) : { cumle: o }));
 ---
 {gruplar.map((g) => 'cumle' in g ? <Iz {...g.cumle} /> : (
   <div class:list={['iz-grup', { ters: g.ters, tek: g.sag.length === 0 }]}>
