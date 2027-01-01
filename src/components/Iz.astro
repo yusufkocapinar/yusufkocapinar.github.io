@@ -17,7 +17,7 @@ const kareli = !!gorsel || (tur !== 'an' && tur !== 'cumle');
 <article class:list={['iz', `iz-${tur}`]} id={iz.id} style={`--sira:${sira}`}>
 {kareli && tur !== 'cumle' && (
   <div class:list={['iz-kare', { dogal: tur === 'foto' && gorsel }]}>
-  {gorsel ? <img src={gorsel} alt={baslik} loading="lazy" {...boyut}> : <IzCizimi tur={tur} />}
+  {gorsel ? <img src={gorsel} alt={baslik} loading="lazy" {...boyut}> : <IzCizimi tur={tur} id={iz.id} />}
   </div>
 )}
 {tur === 'cumle' && <blockquote>{baslik}</blockquote>}
