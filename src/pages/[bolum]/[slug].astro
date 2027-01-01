@@ -19,7 +19,7 @@ const liste = bolum === 'isler' ? { url: '/isler/', donus: 'İşlere' } : { url:
 <Base title={e.data.baslik} description={e.data.ozet ?? undefined} aktif={bolum === 'isler' ? null : 'yazilar'}>
 <article class="article">
 <header>
-<span class="cap"><a href={liste.url}>{TUR_ADI[e.data.tur]}</a> · {uzunTarih(e.data.tarih)} {e.data.ornek && <span class="ornek" style="margin-left:10px">örnek</span>}</span>
+<span class="cap">{TUR_ADI[e.data.tur]} · {uzunTarih(e.data.tarih)} {e.data.ornek && <span class="ornek" style="margin-left:10px">örnek</span>}</span>
 <h1>{e.data.baslik}</h1>
 {e.data.haller.length > 0 && (
   <div class="meta">{e.data.haller.map((h) => <a class="tag" href={`/haller/${h}/`}>{HAL_ADLARI[h]}</a>)}</div>

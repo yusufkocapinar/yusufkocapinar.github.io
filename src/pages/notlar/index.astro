@@ -7,7 +7,7 @@ import { akis } from '../../lib/site';
 const girdiler = (await akis()).filter((e) => e.data.tur === 'not');
 ---
 <Base title="Notlar" aktif={null}>
-<SayfaBasi ust="Defter" baslik="Kısa" vurgu="notlar" aciklama="Okurken, çalışırken, düşünürken aldığım küçük notlar." />
+<SayfaBasi baslik="Kısa" vurgu="notlar" aciklama="Okurken, çalışırken, düşünürken aldığım küçük notlar." />
 <section class="pg-body">
 <HalFiltresi />
 <AkisListesi girdiler={girdiler} />

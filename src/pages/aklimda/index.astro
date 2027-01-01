@@ -7,7 +7,7 @@ import { izler } from '../../lib/site';
 const liste = await izler();
 ---
 <Base title="Aklımda kalanlar" description="Bir şarkı, bir yer, bir cümle. Geçip gitmeyen küçük şeyler." aktif="aklimda">
-<SayfaBasi ust="Hatıra" baslik="Aklımda" vurgu="kalanlar" aciklama="Bir şarkı, bir yer, bir cümle. Geçip gitmeyen küçük şeyler. Belli bir sırası yok." />
+<SayfaBasi baslik="Aklımda" vurgu="kalanlar" aciklama="Bir şarkı, bir yer, bir cümle. Geçip gitmeyen küçük şeyler. Belli bir sırası yok." />
 <section class="pg-body" style="padding-top:90px">
 {liste.length === 0 && <p class="empty">Bu oda şimdilik boş.</p>}
 <IzDuvari liste={liste} />

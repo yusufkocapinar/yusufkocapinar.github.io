@@ -19,14 +19,16 @@ const tamBaslik = title ? `${title} · Yusuf Kocapınar` : 'Yusuf Kocapınar';
 
 const menu = await menuListesi();
 const canonical = new URL(Astro.url.pathname, Astro.site);
-// Sayfadaki iki küçük kod: hareketleri başlatır. Özetleri aşağıdaki güvenlik kuralına yazılır.
-const BASLAT = `if (matchMedia('(prefers-reduced-motion: no-preference)').matches && 'IntersectionObserver' in window) document.documentElement.classList.add('hrk');
+// Sayfadaki iki küçük kod: hareketleri başlatır. Portrenin açılışı yalnızca siteye ilk girişte oynar,
+// sayfalar arasında gezerken tekrarlanmaz. Özetleri aşağıdaki güvenlik kuralına yazılır.
+const BASLAT = `if (matchMedia('(prefers-reduced-motion: no-preference)').matches && 'IntersectionObserver' in window) document.documentElement.classList.add('hrk', 'ilk');
+addEventListener('pagereveal', (o) => { if (o.viewTransition) document.documentElement.classList.remove('ilk'); });
 `;
 const CANLANDIR = `if (document.documentElement.classList.contains('hrk')) {
   const goz = new IntersectionObserver((girdiler) => girdiler.forEach((g) => {
     if (g.isIntersecting) { g.target.classList.add('acik'); goz.unobserve(g.target); }
   }), { threshold: 0.15 });
-  document.querySelectorAll('.iz, .ent, .r-foot h2').forEach((o) => { o.classList.add('gor'); goz.observe(o); });
+  document.querySelectorAll('.iz').forEach((o) => { o.classList.add('gor'); goz.observe(o); });
 }
 `;
 const ozet = (kod: string) => `'sha256-${createHash('sha256').update(kod).digest('base64')}'`;
@@ -36,8 +38,8 @@ const ozet = (kod: string) => `'sha256-${createHash('sha256').update(kod).digest
 const guvenlik = [
   "default-src 'none'",
   `script-src ${ozet(BASLAT)} ${ozet(CANLANDIR)}`,
-  "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
-  'font-src https://fonts.gstatic.com',
+  "style-src 'self' 'unsafe-inline'",
+  "font-src 'self'",
   "img-src 'self' data: https:",
   "media-src 'self' https:",
   'frame-src https://www.youtube-nocookie.com https://www.youtube.com',
@@ -59,17 +61,18 @@ const guvenlik = [
 <meta property="og:description" content={description}>
 <meta property="og:locale" content="tr_TR">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,300;1,9..144,400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preload" href="/yazitipi/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="theme-color" content="#F4F1ED">
 <script is:inline set:html={BASLAT}></script>
 </head>
 <body>
+<a class="atla" href="#icerik">İçeriğe geç</a>
 <div class="wrap">
 <div class="grain"></div>
 
-<header class="r-head" style="position:relative;display:flex;justify-content:space-between;align-items:center;padding:38px 120px;border-bottom:1px solid rgba(34,30,25,.12)">
+<header class="r-head" style="position:relative;display:flex;justify-content:space-between;align-items:center;padding:26px var(--kenar);border-bottom:1px solid rgba(34,30,25,.12)">
 <a href="/" class="f brand" style="font-size:22px;letter-spacing:-0.01em">Yusuf <span class="it" style="color:var(--imza)">Kocapınar</span></a>
-<nav class="r-nav" style="display:flex;gap:44px;font-size:12px;letter-spacing:.2em;text-transform:uppercase">
+<nav class="r-nav" style="display:flex;gap:36px">
 {menu.map((m) => (
   <a href={m.url} style={m.anahtar === aktif ? 'color:var(--imza)' : undefined} aria-current={m.anahtar === aktif ? 'page' : undefined}>{m.ad}</a>
 ))}
@@ -77,20 +80,19 @@ const guvenlik = [
 <a class="menu-git yalniz-telefon" href="#menu">Menü</a>
 </header>
 
-<main>
+<main id="icerik" tabindex="-1">
 <slot />
 </main>
 
-<footer class="r-foot" style="position:relative;background:var(--gece);color:var(--gece-yazi);padding:110px 120px 56px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:20px">
-<span class="cap" style="color:var(--gece-soluk)">Kapı açık</span>
+<footer class="r-foot" style="position:relative;background:var(--gece);color:var(--gece-yazi);padding:110px var(--kenar) 56px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:20px">
 <h2 class="f" style="margin:0;font-size:64px;font-weight:300;letter-spacing:-0.03em">Merhaba demek <span class="it" style="color:var(--imza-acik)">istersen</span></h2>
 <p class="f" style="margin:0;font-size:20px;font-weight:300;line-height:1.5;color:var(--gece-soluk);max-width:560px">Bir şarkı, görülecek bir yer ya da sadece selam. Hepsine sevinirim.</p>
 <p class="f it" style="margin:8px 0 0;font-size:22px;color:var(--gece-yazi);border-bottom:1px solid var(--imza-acik);padding-bottom:4px"><a href="mailto:yusufkocapinar92@gmail.com">yusufkocapinar92@gmail.com</a></p>
 {aktif !== 'giris' && <nav class="menu yalniz-telefon" id="menu" aria-label="Menü">
 {menu.map((m) => <a href={m.url} aria-current={m.anahtar === aktif ? 'page' : undefined}>{m.ad}</a>)}
 </nav>}
-<div style="width:100%;display:flex;justify-content:space-between;margin-top:90px;padding-top:26px;border-top:1px solid rgba(237,230,216,.14);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--gece-soluk)">
-<span>© 2026 Yusuf Kocapınar</span><span style="display:flex;gap:30px"><a href="https://www.instagram.com/kpyusufi/">Instagram</a><a href="https://www.linkedin.com/in/yusufkocapinar/" lang="en">LinkedIn</a></span>
+<div style="width:100%;display:flex;justify-content:space-between;align-items:center;margin-top:90px;padding-top:26px;border-top:1px solid rgba(237,230,216,.14);font-size:14px;color:var(--gece-soluk)">
+<span>© {new Date().getFullYear()} Yusuf Kocapınar</span><span class="hesaplar" style="display:flex;gap:30px"><a href="https://www.instagram.com/kpyusufi/">Instagram</a><a href="https://www.linkedin.com/in/yusufkocapinar/" lang="en">LinkedIn</a></span>
 </div>
 </footer>
 </div>
