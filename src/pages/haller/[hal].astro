@@ -15,7 +15,7 @@ const kitapListesi = hal === 'raf' ? await kitaplar() : [];
 const dosyalar = (await belgeler()).filter((b) => b.data.haller.includes(hal as never));
 ---
 <Base title={HAL_ADLARI[hal]}>
-<SayfaBasi ust="Hâl" baslik={HAL_ADLARI[hal]} aciklama="Bu hâle ait yazılar, notlar, işler ve belgeler; hepsi tek akışta." />
+<SayfaBasi baslik={HAL_ADLARI[hal]} aciklama="Bu hâle ait yazılar, notlar, işler ve belgeler; hepsi tek akışta." />
 <section class="pg-body">
 <HalFiltresi aktif={hal} />
 {(girdiler.length > 0 || kitapListesi.length === 0) && <AkisListesi girdiler={girdiler} turGoster bos="Bu hâlde henüz bir şey yok." />}

@@ -20,10 +20,10 @@ const guncellemeler = await sonGuncellemeler();
 const roller = giris.data.roller ?? [];
 ---
 <Base aktif="giris">
-<section class="r-hero" style="position:relative;display:grid;grid-template-columns:1.35fr 1fr;gap:80px;align-items:center;padding:110px 120px 90px">
+<section class="r-hero" style="position:relative;display:grid;grid-template-columns:1.35fr 1fr;gap:80px;align-items:center;padding:110px var(--kenar) 90px">
 <div class="r-selam" style="display:flex;flex-direction:column;gap:34px">
 {giris.data.ust_satir && <span class="cap">{giris.data.ust_satir}</span>}
-<h1 class="f r-h1" style="margin:0;font-weight:300;font-size:74px;line-height:1.04;letter-spacing:-0.035em">{giris.data.baslik}<br></h1>
+<h1 class="f r-h1" style="margin:0;font-weight:300;font-size:84px;line-height:1.02;letter-spacing:-0.035em">{giris.data.baslik}<br></h1>
 <p class="f" style="margin:0;font-size:23px;line-height:1.5;font-weight:300;max-width:560px;color:var(--metin)">{giris.data.giris_metni}</p>
 {roller.length > 0 && <div style="display:flex;gap:26px;align-items:center;font-size:13px;color:var(--soluk);margin-top:6px">
 {roller.map((r, i) => (
@@ -36,8 +36,8 @@ const roller = giris.data.roller ?? [];
 </section>
 
 <nav class="icindekiler" id="menu" aria-label="İçindekiler">
-{icindekiler.map((b, i) => (
-  <a href={b.url}><span class="no">{String(i + 1).padStart(2, '0')}</span><h2>{b.ad}</h2><p>{b.soz}</p></a>
+{icindekiler.map((b) => (
+  <a href={b.url}><h2>{b.ad}</h2><p>{b.soz}</p></a>
 ))}
 </nav>
 
